@@ -46,3 +46,5 @@ export const dishes = pgTable("dishes", {
 
 export type Restaurant = typeof restaurants.$inferSelect;
 export type Dish = typeof dishes.$inferSelect;
+
+export * from "./identity";

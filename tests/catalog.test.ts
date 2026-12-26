@@ -21,3 +21,24 @@ test.each([
   Object.assign(dishes[0], change);
   expect(() => validateCatalog(restaurants, dishes)).toThrow(reason);
 });
+
+test.each([
+  [{ id: "R002" }, /Duplicate/],
+  [{ lat: 91 }, /lat/],
+  [{ lng: -181 }, /lng/],
+  [{ rating: 5.1 }, /rating/],
+  [{ price_band: 5 }, /price_band/],
+  [{ is_open: "true" }, /is_open/],
+])("rejects invalid restaurant %j", (change, reason) => {
+  const { restaurants, dishes } = loadCatalog();
+  Object.assign(restaurants[0], change);
+  expect(() => validateCatalog(restaurants, dishes)).toThrow(reason);
+});
+
+test("requires complete v1 inputs and whole rupees", () => {
+  const { restaurants, dishes } = loadCatalog();
+  expect(() => validateCatalog(restaurants.slice(1), dishes)).toThrow();
+  expect(() => validateCatalog(restaurants, dishes.slice(1))).toThrow();
+  dishes[0].price = 99.99;
+  expect(() => validateCatalog(restaurants, dishes)).toThrow(/price/);
+});

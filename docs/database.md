@@ -34,3 +34,7 @@ An empty allergen array represents an empty source list, not a safety guarantee.
 The city, is_open, cuisine index supports discovery by city. The restaurant_id,
 veg_type, price index supports menu lookup and dietary filtering within a menu.
 PostgreSQL can still choose sequential scans for small tables.
+
+dishes.price remains integer INR. Use rupeesToPaise from src/server/money.ts
+before adding amounts or comparing with default_budget_paise. Calculate totals
+in integer paise within the JavaScript safe integer range. No price rows changed.
