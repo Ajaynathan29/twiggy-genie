@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/database.ts migrate",
+    "db:seed": "tsx scripts/database.ts seed",
+    "db:verify": "tsx scripts/database.ts verify",
+    "test:db": "vitest run tests/catalog.test.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
