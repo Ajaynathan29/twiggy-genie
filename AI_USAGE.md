@@ -22,3 +22,11 @@ authentication, commerce, concurrent REST, lint, type and build checks.
 A live test exposed a redundant alternative, leading to a dominance check.
 The 40 intents were reviewed as requirements, not run as end-to-end agent
 evaluations. No runtime AI or automatic order approval was added.
+
+For Phase 7 Codex implemented persisted checkout approvals, scoped limit
+proposals, transactional order placement, simulated tracking, cancellation
+and bounded SSE. It reviewed and applied additive migration 0003 on Neon,
+ran the existing regression suites and new checkout tests, and exercised
+concurrent requests with isolated local test identities. It used synthetic
+catalog changes for policy tests. Simulated orders and test records remain
+in Neon. No real purchases or payments were made.

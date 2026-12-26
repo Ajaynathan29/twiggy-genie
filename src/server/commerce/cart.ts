@@ -5,7 +5,7 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/neon-serverless";
 import { add, change, itemId, restrictions, versioned, type Limits, type Mutation } from "../../schemas/commerce";
 import { databaseUrl } from "../db";
-import { carts, cartItems, profiles, dishes, restaurants } from "../db/schema";
+import { carts, cartItems, confirmations, profiles, dishes, restaurants } from "../db/schema";
 import { calculateCartTotals, effective, linePrice, safety, tighten, type Profile } from "../policies/engine";
 import { estimate, project, restaurantFields, shoppingProfile, type Row } from "./catalog";
 import { CommerceError, type Code } from "./errors";
@@ -37,7 +37,7 @@ export function assessCart(state: State, rows: Map<string, Row>, profile: Profil
     eligible: !!items.length && !problems.size, issues: [...problems] };
 }
 
-export function transition(previous: State, op: Mutation, rows: Map<string, Row>, profile: Profile) {
+export function proposeTransition(previous: State, op: Mutation, rows: Map<string, Row>, profile: Profile) {
   const lines = previous.lines.map(l => ({ ...l }));
   if (op.input.version !== previous.version) throw new CommerceError("CART_VERSION_CONFLICT", 409);
   let limits = previous.limits;
@@ -72,22 +72,43 @@ export function transition(previous: State, op: Mutation, rows: Map<string, Row>
   const changed = !isDeepStrictEqual(previous.lines, lines) || !isDeepStrictEqual(previous.limits, limits);
   const state = { lines, limits, version: previous.version + Number(changed) };
   const view = assessCart(state, rows, profile);
+  return { state, view, changed };
+}
+
+export function transition(previous: State, op: Mutation, rows: Map<string, Row>, profile: Profile) {
+  const { state, view, changed } = proposeTransition(previous, op, rows, profile);
   // Removal is always permitted, including recovery after a profile change.
   if (op.action !== "clear" && op.action !== "remove" && view.issues.length)
     throw new CommerceError(view.issues[0]);
   return { state, view, changed };
 }
 
-async function transact(userId: string, op?: Mutation) {
+function connect(pool: Pool) { return drizzle(pool); }
+export type Tx = Parameters<Parameters<ReturnType<typeof connect>["transaction"]>[0]>[0];
+
+export async function invalidatePreviews(tx: Tx, cartId: string, version: number) {
+  await tx.update(confirmations).set({ state: "INVALIDATED" }).where(and(
+    eq(confirmations.cartId, cartId), eq(confirmations.version, version),
+    inArray(confirmations.state, ["LIMIT_PENDING","PREVIEWED","READY_TO_PLACE","AWAITING_ADDITIONAL_APPROVAL"])));
+}
+
+export async function transaction<T>(work: (tx: Tx) => Promise<T>) {
   const pool = new Pool({ connectionString: databaseUrl() });
   try {
-    return await drizzle(pool).transaction(async tx => {
+    return await connect(pool).transaction(work);
+  } finally {
+    await pool.end();
+  }
+}
+
+async function transact(userId: string, op?: Mutation) {
+    return transaction(async tx => {
       // The profile exists before even the first cart insert. This serializes
       // first writes and blocks a concurrent change to dietary restrictions.
       const [profile] = await tx.select(shoppingProfile).from(profiles)
         .where(eq(profiles.userId, userId)).for(op ? "update" : "share");
       if (!profile) throw new CommerceError("PROFILE_REQUIRED", 409);
-      const [cart] = await tx.select().from(carts).where(eq(carts.userId, userId));
+      const [cart] = await tx.select().from(carts).where(eq(carts.userId, userId)).for(op ? "update" : "share");
       const lines = cart ? await tx.select({ id: cartItems.id, dishId: cartItems.dishId, quantity: cartItems.quantity })
         .from(cartItems).where(eq(cartItems.cartId, cart.id)).orderBy(asc(cartItems.createdAt), asc(cartItems.id)) : [];
       const previous = { lines, limits: restrictions.parse(cart?.restrictions ?? {}), version: cart?.version ?? 0 };
@@ -105,6 +126,7 @@ async function transact(userId: string, op?: Mutation) {
       if (cart) await tx.update(carts).set(values).where(and(eq(carts.id, cartId), eq(carts.userId, userId)));
       else await tx.insert(carts).values({ id: cartId, userId, ...values });
 
+      await invalidatePreviews(tx, cartId, previous.version);
       const removed = lines.filter(l => !state.lines.some(n => n.id === l.id));
       if (removed.length) await tx.delete(cartItems).where(and(eq(cartItems.cartId, cartId),
         inArray(cartItems.id, removed.map(l => l.id))));
@@ -117,9 +139,6 @@ async function transact(userId: string, op?: Mutation) {
       }
       return view;
     });
-  } finally {
-    await pool.end();
-  }
 }
 
 export const getCart = (userId: string) => transact(userId);

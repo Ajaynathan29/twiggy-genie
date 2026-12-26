@@ -9,14 +9,19 @@ function reject(error: CommerceError) {
     retryable: error.code === "CART_VERSION_CONFLICT" || error.status >= 500 } }, error.status);
 }
 
+export async function commerceUser(req: Request) {
+  return req.headers.has("authorization") ? (await authenticateMcp(req.headers))?.userId :
+    await sessionUser(req.headers);
+}
+
 export async function commerce(req: Request, run: (userId: string) => Promise<unknown>) {
   const response = await route(req, async () => {
     try {
       // An invalid bearer header must never fall back to a cookie.
-      const id = req.headers.has("authorization") ? (await authenticateMcp(req.headers))?.userId :
-        await sessionUser(req.headers);
+      const id = await commerceUser(req);
       if (!id) throw new CommerceError("UNAUTHENTICATED", 401);
-      return json({ success: true, data: await run(id) });
+      const data = await run(id);
+      return data instanceof Response ? data : json({ success: true, data });
     } catch (error) {
       if (error instanceof CommerceError) return reject(error);
       if (error instanceof z.ZodError) {
