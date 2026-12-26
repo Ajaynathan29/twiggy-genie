@@ -1,6 +1,7 @@
+import { user } from "./identity";
 import { sql } from "drizzle-orm";
 import {
-  boolean, check, doublePrecision, index, integer, pgTable, text,
+  boolean, check, doublePrecision, index, integer, pgTable, text, timestamp, uuid, uniqueIndex, jsonb,
 } from "drizzle-orm/pg-core";
 
 export const diets = ["veg", "egg", "nonveg"] as const;
@@ -48,3 +49,28 @@ export type Restaurant = typeof restaurants.$inferSelect;
 export type Dish = typeof dishes.$inferSelect;
 
 export * from "./identity";
+
+const cartTimes = () => ({
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull().$onUpdate(() => new Date()),
+});
+
+export const carts = pgTable("carts", {
+  id: uuid().defaultRandom().primaryKey(),
+  userId: text("user_id").notNull().unique().references(() => user.id),
+  restaurantId: text("restaurant_id").references(() => restaurants.id),
+  version: integer().default(0).notNull(),
+  restrictions: jsonb().notNull().default({}),
+  ...cartTimes(),
+}, t => [check("cart_version", sql`${t.version} >= 0`)]);
+
+export const cartItems = pgTable("cart_items", {
+  id: uuid().defaultRandom().primaryKey(),
+  cartId: uuid("cart_id").notNull().references(() => carts.id),
+  dishId: text("dish_id").notNull().references(() => dishes.id),
+  quantity: integer().notNull(),
+  ...cartTimes(),
+}, t => [
+  uniqueIndex("cart_dish_idx").on(t.cartId, t.dishId),
+  check("cart_quantity", sql`${t.quantity} between 1 and 99`),
+]);

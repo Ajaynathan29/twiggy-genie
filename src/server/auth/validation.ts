@@ -8,11 +8,11 @@ export const references = {
   Chennai: [13.0827, 80.2707], Pune: [18.5204, 73.8567],
 } satisfies Record<typeof cities[number], [number, number]>;
 
-const allergen = z.string().max(64)
+export const allergen = z.string().max(64)
   .transform(s => s.trim().toLowerCase().replace(/[\s-]+/g, "_").replace(/^(peanut|tree_nut|egg)s$/, "$1"))
   .pipe(z.enum(["gluten", "tree_nut", "peanut", "soy", "dairy", "egg", "shellfish"]));
 
-const preferences = {
+export const preferences = {
   diet: z.enum(profileDiets),
   city: z.enum(cities),
   allergens: z.array(allergen).max(32).transform(items => [...new Set(items)]),

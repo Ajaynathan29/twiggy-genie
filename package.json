@@ -13,7 +13,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:commerce": "vitest run tests/commerce.test.ts",
+    "test:commerce:live": "tsx scripts/commerce-live.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.149",
