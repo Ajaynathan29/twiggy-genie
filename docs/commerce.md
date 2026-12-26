@@ -5,7 +5,7 @@
 Authenticate each call using a Better Auth session or a valid MCP bearer.
 An Authorization header takes precedence and fails closed. The REST adapter
 checks the origin, limits JSON bodies to 8 KiB and returns private, no-store
-responses. A future MCP transport must authenticate every request and pass
+responses. The [MCP transport](mcp.md) authenticates each request and passes
 only its verified owner ID to catalog, getCart or mutateCart. Never derive the
 owner from tool arguments. These services read the current profile themselves.
 
@@ -137,7 +137,7 @@ result with exclusion counts. Neither search nor negotiation relaxes safety.
 
 Search is stateless. Callers must carry explicit restrictions into cart
 operations. Optional cart limits are diet, allergens, budgetPaise and
-maxEtaMinutes. Submitted limits persist and only tighten through subsequent
+maxEtaMinutes and maxPricePaise. Submitted limits persist and only tighten through subsequent
 edits until the cart is empty. Changing a search alone never approves a
 limit change. No approval endpoint is implemented in this phase.
 

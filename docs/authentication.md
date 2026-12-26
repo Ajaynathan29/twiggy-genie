@@ -79,7 +79,7 @@ The only success property is token, a string. Capture it in memory and set
 Authorization to the Bearer scheme followed by one space and the returned
 value. GET /api/mcp/identity checks the credential and returns userId,
 isEvaluation and profile (possibly null for a regular account). It is a
-credential check for future MCP integration. There are no MCP tools yet.
+credential check. The eight remote tools are documented in [MCP](mcp.md).
 
 Budget is in rupees with at most two decimal places and is converted by
 decimal digits to paise. The example stores 50000. Each call uses a new UUID
@@ -107,7 +107,7 @@ with {"id":"<issued UUID>"} returns {"revoked":true}. Unknown, foreign and
 previously revoked IDs all produce 404. Signing out ends the browser session.
 Independently issued MCP credentials remain valid until revoked or expired.
 
-authenticateMcp(headers) must run for each future MCP request. It accepts only
+authenticateMcp(headers) must run for each MCP request. It accepts only
 the bearer scheme and queries the SHA-256 digest, mcp scope, revocation and
 expiration together with owner and current profile. Only the initial issuance
 response contains the random 32-byte base64url credential. Never log headers,

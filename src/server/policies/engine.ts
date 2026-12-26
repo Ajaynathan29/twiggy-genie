@@ -17,7 +17,7 @@ export function tighten(a: Limits, b: Limits): Limits {
   }
   const combined = [...(a.allergens ?? []), ...(b.allergens ?? [])];
   if (combined.length) result.allergens = [...new Set(combined.map(name => allergen.parse(name)))].sort();
-  for (const key of ["budgetPaise", "maxEtaMinutes"] as const) {
+  for (const key of ["budgetPaise", "maxPricePaise", "maxEtaMinutes"] as const) {
     if (a[key] !== undefined || b[key] !== undefined)
       result[key] = Math.min(a[key] ?? Infinity, b[key] ?? Infinity);
   }

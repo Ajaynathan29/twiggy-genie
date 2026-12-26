@@ -11,6 +11,7 @@ export const restrictions = z.strictObject({
   diet: preferences.diet.optional(),
   allergens: preferences.allergens.optional(),
   budgetPaise: amount.optional(),
+  maxPricePaise: amount.optional(),
   maxEtaMinutes: z.int32().nonnegative().optional(),
 });
 export type Limits = z.infer<typeof restrictions>;
@@ -18,7 +19,7 @@ export type Limits = z.infer<typeof restrictions>;
 export const filters = restrictions.extend({
   city: preferences.city.optional(), name: label.optional(), cuisine: label.optional(),
   vegetarian: z.boolean().optional(), minRating: z.number().min(0).max(5).optional(),
-  maxPricePaise: amount.optional(), spice: spice.optional(), minSpice: spice.optional(),
+  spice: spice.optional(), minSpice: spice.optional(),
   maxSpice: spice.optional(), search: label.optional(),
   availability: z.enum(["open", "closed", "all"]).optional(),
   sort: z.enum(["rating", "price", "eta", "name"]).optional(),

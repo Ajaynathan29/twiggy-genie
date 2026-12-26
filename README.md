@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Twiggy Genie
 
-## Getting Started
+A Next.js and Neon PostgreSQL backend for simulated food ordering. The
+competition MCP server is at http://localhost:3000/mcp using Streamable
+HTTP. [MCP tools, client examples and Inspector setup](docs/mcp.md)
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Use Node.js 26 and npm ci. Configure the ignored .env.local from
+   .env.example. Keep credentials server-side and configure BETTER_AUTH_URL
+   for the actual application origin.
+2. Place the official v1 JSON files directly under data/raw/. Follow
+   [database setup](docs/database.md) and run npm run db:migrate,
+   npm run db:seed and npm run db:verify against the intended database.
+3. Start npm run dev on port 3000. POST /api/eval/token with
+   {"diet":"veg","allergens":["peanut"],"city":"Chennai","budget":500}.
+   Supply the returned credential as Authorization: Bearer <token> on every
+   MCP request. Do not paste credentials into chat, URLs or logs.
+4. Run npm run test:mcp and npm run test:mcp:live. The latter uses the
+   official TypeScript client and creates test identities and simulated
+   orders. MCP_BASE_URL selects a different HTTPS test origin.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Available tools
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- search_restaurants and get_menu discover compatible options.
+- add_to_cart and view_cart manage a versioned single-restaurant basket.
+- preview_order and place_order use expiring confirmations. Always show the
+  preview and obtain permission. Totals above INR 2000 require a separate
+  confirmation challenge. A limit increase requires its own approval.
+- track_order and cancel_order use persistent simulated order history.
+  Ask before cancellation. No real purchases or refunds occur.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See [authentication](docs/authentication.md), [commerce](docs/commerce.md),
+[checkout](docs/checkout.md), [architecture decisions](docs/decisions/)
+and [AI usage](AI_USAGE.md). For production use a canonical HTTPS origin,
+the Node.js runtime, server-only secrets and the exact /mcp path.
 
-## Learn More
+## Checks
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run npm run test:db, npm run test:auth, npm run test:commerce,
+npm run test:orders and npm run test:mcp. Run the corresponding :live
+scripts for auth, commerce, orders and mcp with the app running on the same
+test database. Finish with npm run lint, npx tsc --noEmit, npm run build
+and git diff --check.

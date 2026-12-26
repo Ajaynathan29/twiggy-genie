@@ -31,6 +31,8 @@ export function assessCart(state: State, rows: Map<string, Row>, profile: Profil
     items.map(i => i.prepMinutes)) : null;
   if (delivery && delivery.estimatedDeliveryMinutes > (limits.maxEtaMinutes ?? Infinity))
     problems.add("ETA_EXCEEDED");
+  if (items.some(i => i.unitPricePaise > (limits.maxPricePaise ?? Infinity)))
+    problems.add("UNIT_PRICE_EXCEEDED");
   const totals = calculateCartTotals(items, limits.budgetPaise!);
   if (totals.excessPaise) problems.add("BUDGET_EXCEEDED");
   return { items, version: state.version, restaurantId, delivery, totals, limits,
@@ -101,7 +103,7 @@ export async function transaction<T>(work: (tx: Tx) => Promise<T>) {
   }
 }
 
-async function transact(userId: string, op?: Mutation) {
+async function transact(userId: string, op?: Mutation, requireLocal = false) {
     return transaction(async tx => {
       // The profile exists before even the first cart insert. This serializes
       // first writes and blocks a concurrent change to dietary restrictions.
@@ -120,6 +122,9 @@ async function transact(userId: string, op?: Mutation) {
       const rows = new Map(records.map(r => [r.dish.id, r]));
       if (!op) return assessCart(previous, rows, profile);
       const { state, view, changed } = transition(previous, op, rows, profile);
+      if (requireLocal && op.action !== "remove" && op.action !== "clear" &&
+          view.items.some(item => item.restaurant.city !== profile.city))
+        throw new CommerceError("DELIVERY_LOCATION_CHANGED", 409);
       if (!changed) return view;
       const cartId = cart?.id ?? randomUUID();
       const values = { version: state.version, restrictions: state.limits, restaurantId: view.restaurantId };
@@ -143,3 +148,5 @@ async function transact(userId: string, op?: Mutation) {
 
 export const getCart = (userId: string) => transact(userId);
 export const mutateCart = (userId: string, op: Mutation) => transact(userId, op);
+
+export const mutateDeliveryCart = (userId: string, op: Mutation) => transact(userId, op, true);

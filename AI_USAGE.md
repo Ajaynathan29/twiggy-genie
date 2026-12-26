@@ -30,3 +30,11 @@ ran the existing regression suites and new checkout tests, and exercised
 concurrent requests with isolated local test identities. It used synthetic
 catalog changes for policy tests. Simulated orders and test records remain
 in Neon. No real purchases or payments were made.
+
+For Phase 8 Codex inspected installed SDK interfaces, implemented the
+authenticated /mcp adapter and eight tool contracts, and added unit and
+real HTTP SDK client tests. It exercised isolated evaluation identities,
+malformed requests, concurrent checkout, approval challenges and simulated
+cancellation on localhost. It extended persistent cart restrictions with a
+per-dish maximum. Inspector and Vercel were not run. No runtime language
+model, new service or deployment was added.

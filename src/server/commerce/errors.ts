@@ -1,4 +1,5 @@
 const messages = {
+  CLARIFICATION_REQUIRED: "Ask which cart item to change and use its itemId from view_cart.",
   EMPTY_CART: "Add an item before previewing.",
   CONFIRMATION_REQUIRED: "Explicit confirmation is required for this preview.",
   INVALID_CONFIRMATION: "This confirmation is unavailable.",
@@ -21,6 +22,7 @@ const messages = {
   DIET_CONFLICT: "This dish conflicts with dietary restrictions.",
   ALLERGEN_CONFLICT: "This dish conflicts with allergy restrictions.",
   ALLERGEN_UNKNOWN: "Allergen information is incomplete.",
+  UNIT_PRICE_EXCEEDED: "An item exceeds the approved per-dish price ceiling.",
   BUDGET_EXCEEDED: "The total exceeds the spending limit.",
   ETA_EXCEEDED: "Delivery exceeds the time limit.",
   RESTAURANT_MISMATCH: "Clear the existing cart explicitly before switching restaurants.",

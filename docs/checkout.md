@@ -197,4 +197,4 @@ Use a test branch for repeated runs.
 Regular retention and access policies for delivery snapshots and abandoned
 previews are still needed. Purchase lines are insert-only in application
 code. The database administrator can still modify them. There is no payment
-provider, real courier, MCP transport, human-facing approval UI or agent.
+provider, real courier, human-facing approval UI or agent. See [MCP](mcp.md) for the remote tools.

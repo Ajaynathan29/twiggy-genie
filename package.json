@@ -17,7 +17,9 @@
     "test:commerce": "vitest run tests/commerce.test.ts",
     "test:commerce:live": "tsx scripts/commerce-live.ts",
     "test:orders": "vitest run tests/orders.test.ts",
-    "test:orders:live": "tsx scripts/orders-live.ts"
+    "test:orders:live": "tsx scripts/orders-live.ts",
+    "test:mcp": "vitest run tests/mcp.test.ts",
+    "test:mcp:live": "tsx scripts/mcp-live.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.149",
