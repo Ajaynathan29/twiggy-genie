@@ -75,6 +75,11 @@ export function finish(job: Awaited<ReturnType<typeof begin>>, reply: string) {
   });
 }
 
+export function restrictions({ filters }: Context) {
+  if (!filters) return {};
+  const { diet, allergens, budget, maxEtaMinutes, maxPrice } = filters;
+  return { diet, allergens, budget, maxEtaMinutes, maxPrice };
+}
 export async function history(userId: string, id?: string) {
   const db = getDb();
   if (!id)
@@ -114,6 +119,7 @@ export async function history(userId: string, id?: string) {
     preview,
     orderId,
     busy: !!row.active,
+    restrictions: restrictions(row.context as Context),
     turns: recent.reverse(),
     approval: pending && {
       kind: pending.kind,

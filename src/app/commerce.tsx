@@ -14,6 +14,14 @@ import {
   ChevronDown,
   Store,
   LoaderCircle,
+  Wallet,
+  Timer,
+  CircleX,
+  CircleCheck,
+  ChefHat,
+  PackageCheck,
+  Flame,
+  ShieldAlert,
 } from "lucide-react";
 import { Basket, Food } from "./art";
 import {
@@ -22,6 +30,8 @@ import {
   label,
   money,
   diets,
+  changes,
+  allergenName,
   type Cart,
   type Order,
   type Orders,
@@ -31,6 +41,104 @@ import {
   type Quote,
 } from "./client";
 import type { Card } from "@/schemas/chat";
+import { orderRef } from "../order-display";
+
+function LimitDetails({ q }: { q: Quote }) {
+  const { increase, extra } = changes(q);
+  if (!q.proposedLimits) return null;
+  const approved = q.limitsApproved;
+  return (
+    <div className={"limitInfo " + (approved ? "granted" : "")}>
+      {increase > 0 && (
+        <>
+          <div>
+            <span>Original budget</span>
+            <b>{money(q.limits.budgetPaise)}</b>
+          </div>
+          <div>
+            <span>{approved ? "Temporary limit approved" : "Additional budget needed"}</span>
+            <b>{approved ? money(q.proposedLimits.budgetPaise) : "+" + money(increase)}</b>
+          </div>
+        </>
+      )}
+      {extra > 0 && (
+        <div>
+          <span>{approved ? "Approved delivery limit" : "Delivery limit"}</span>
+          <b>
+            {q.limits.maxEtaMinutes} → {q.proposedLimits.maxEtaMinutes} min
+          </b>
+        </div>
+      )}
+      <small>
+        {approved
+          ? "Approved for this checkout only."
+          : "This exception applies once. Your profile stays the same."}
+      </small>
+    </div>
+  );
+}
+
+function Proposal({ q, cart }: { q: Quote; cart?: Cart }) {
+  return (
+    <section className="basket proposal">
+      <header>
+        <ReceiptText />
+        Checkout proposal <span className="count">{q.items.reduce((s, i) => s + i.quantity, 0)}</span>
+      </header>
+      <div className="cartlines">
+        <h3>
+          <Store />
+          {q.restaurant.name}
+        </h3>
+        <small>
+          <Clock3 />
+          {q.estimatedDeliveryMinutes} min delivery
+        </small>
+        {q.items.map((item) => (
+          <div className="proposedLine" key={item.dishId}>
+            <div className="between">
+              <strong>
+                {item.quantity} × {item.name}
+              </strong>
+              <b>{money(item.lineSubtotalPaise)}</b>
+            </div>
+            <small>{money(item.unitPricePaise)} each</small>
+          </div>
+        ))}
+        <div className="between proposalTotal">
+          <span>{q.limitsApproved ? "Purchase total" : "Proposed total"}</span>
+          <b>{money(q.totalPaise)}</b>
+        </div>
+        <LimitDetails q={q} />
+        {cart && (
+          <details className="saved">
+            <summary>
+              <ShoppingBag />
+              Saved cart · {cart.items.reduce((s, l) => s + l.quantity, 0)} items
+              <ChevronDown />
+            </summary>
+            {cart.items.map((i) => (
+              <div key={i.id} className="between">
+                <span>
+                  {i.quantity} × {i.name}
+                </span>
+                {money(i.lineSubtotalPaise)}
+              </div>
+            ))}
+            <div className="between">
+              Saved total <b>{money(cart.totals.totalPaise)}</b>
+            </div>
+          </details>
+        )}
+        <small>Your saved cart stays unchanged until you place the order. Review the proposal in chat.</small>
+      </div>
+      <small className="simulation">
+        <ShieldCheck />
+        Simulated order · No real payment
+      </small>
+    </section>
+  );
+}
 
 export function CartView({
   cart,
@@ -38,14 +146,16 @@ export function CartView({
   busy,
   city,
   checkout,
-  staged,
+  proposal,
+  pending,
 }: {
   cart?: Cart;
   send: Send;
   busy: boolean;
   city: string;
   checkout: () => void;
-  staged?: number;
+  proposal?: Quote;
+  pending: boolean;
 }) {
   const restaurant = cart?.items[0]?.restaurant;
   const blocked =
@@ -56,13 +166,13 @@ export function CartView({
         control: { action: "edit", itemId, quantity, version: cart.version },
       });
   }
+  if (proposal) return <Proposal q={proposal} cart={cart} />;
   return (
     <section className="basket">
       <header>
         <ShoppingBag />
         Your cart <span className="count">{cart?.items.reduce((s, l) => s + l.quantity, 0) ?? 0}</span>
       </header>
-      {staged!==undefined&&<div className="notice">Your saved cart is unchanged. The proposed {money(staged)} order applies only to this checkout.</div>}
       {!cart ? (
         <div className="skeleton" />
       ) : !restaurant ? (
@@ -135,9 +245,13 @@ export function CartView({
               <b>Total</b>
               <b>{money(cart.totals.totalPaise)}</b>
             </div>
-            <button className="primary" disabled={busy || blocked} onClick={checkout}>
-              Checkout <ChevronRight />
-            </button>
+            {pending ? (
+              <small>Review checkout in chat. Editing your cart cancels the current preview.</small>
+            ) : (
+              <button className="primary" disabled={busy || blocked} onClick={checkout}>
+                Checkout <ChevronRight />
+              </button>
+            )}
           </div>
         </>
       )}
@@ -180,10 +294,18 @@ export function Dish({
             <i className={"dot " + c.vegType} />
             {c.name}
           </h4>
-          <small>
-            <Star className="star" />
-            {c.rating} <Clock3 />
-            {c.estimatedDeliveryMinutes} min · Spice {c.spice}/5
+          <small className="dishFacts">
+            <span aria-label={"Rating " + c.rating}>
+              <Star className="star" />
+              {c.rating}
+            </span>
+            <span>
+              <Clock3 />
+              {c.estimatedDeliveryMinutes} min
+            </span>
+            <span>
+              <Flame /> Spice {c.spice}/5
+            </span>
           </small>
         </div>
       </div>
@@ -195,7 +317,7 @@ export function Dish({
             : c.vegType === "egg"
               ? "Contains egg"
               : "Nonvegetarian"}{" "}
-        · Listed allergens: {c.allergens.map(label).join(", ") || "none"}
+        · Listed allergens: <strong>{c.allergens.map(allergenName).join(", ") || "none"}</strong>
       </p>
       {gaps && <strong className="orange">{gaps}</strong>}
       <details>
@@ -258,13 +380,29 @@ export function Activity({ traces }: { traces: Turn["traces"] }) {
         <ChevronDown />
       </summary>
       {traces.map((t, i) => (
-        <div key={i}>
-          <strong>{activity[t.name]}</strong> ·{" "}
-          {t.success === undefined ? "Running" : t.success ? "Complete" : "Failed"}{" "}
-          {t.resultCount !== undefined && " · " + t.resultCount + " results"}
+        <div key={i} className="trace">
+          <div className="between">
+            <strong>{activity[t.name]}</strong>
+            <span className={t.success === false ? "failed" : ""}>
+              {t.success === undefined ? (
+                <LoaderCircle className="spin" />
+              ) : t.success ? (
+                <CircleCheck />
+              ) : (
+                <CircleX />
+              )}
+              {t.success === undefined ? "Running" : t.success ? "Complete" : "Failed"}
+            </span>
+          </div>
           <small>
             <code>{t.name}</code>
-            {t.durationMs !== undefined && t.durationMs + " ms"}
+            {t.resultCount !== undefined && (
+              <span>
+                {t.resultCount}
+                {t.resultCount === 1 ? " result" : " results"}
+              </span>
+            )}
+            {t.durationMs !== undefined && <span>{t.durationMs} ms</span>}
           </small>
           {t.message}
         </div>
@@ -280,7 +418,7 @@ export function Consent({
   busy,
   send,
   edit,
-  version,
+  stale,
 }: {
   a: Approval;
   q?: Quote;
@@ -288,14 +426,10 @@ export function Consent({
   busy: boolean;
   send: Send;
   edit: () => void;
-  version?: number;
+  stale: boolean;
 }) {
-  const [expired, setExpired] = useState(false);
-  useEffect(() => {
-    if (!a.expiresAt) return;
-    const timer = setTimeout(() => setExpired(true), Math.max(0, Date.parse(a.expiresAt) - Date.now()));
-    return () => clearTimeout(timer);
-  }, [a.expiresAt]);
+  const { increase, extra } = q ? changes(q) : { increase: 0, extra: 0 };
+  const both = increase > 0 && extra > 0;
   const high = a.kind === "high",
     limit = a.kind === "limits",
     cancel = a.kind === "cancel";
@@ -306,7 +440,7 @@ export function Consent({
       if (modify) edit();
     });
   }
-  if (expired || (q && version !== undefined && version !== q.cartVersion))
+  if (stale)
     return (
       <div className="warn">
         This preview is out of date.{" "}
@@ -316,15 +450,31 @@ export function Consent({
       </div>
     );
   return (
-    <section className="quote">
+    <section className={"quote decision " + a.kind}>
       <h3>
-        <ReceiptText />
+        {cancel ? (
+          <CircleX />
+        ) : high ? (
+          <ShieldAlert />
+        ) : limit ? (
+          increase ? (
+            <Wallet />
+          ) : (
+            <Timer />
+          )
+        ) : (
+          <ReceiptText />
+        )}
         {cancel
           ? "Cancel this order?"
           : high
             ? "One more confirmation"
             : limit
-              ? "Review new limits"
+              ? both
+                ? "Budget and delivery extension"
+                : increase
+                  ? "Approve a budget increase?"
+                  : "Extend the delivery deadline?"
               : "Review your order"}
       </h3>
       {q && (
@@ -339,25 +489,21 @@ export function Consent({
             </div>
           ))}
           <div className="between sum">
-            <b>Total</b>
+            <b>{limit ? "Proposed total" : "Purchase total"}</b>
             <b>{money(q.totalPaise)}</b>
           </div>
           <p>
             {q.delivery.city} · {q.estimatedDeliveryMinutes} min · {diets[q.limits.diet]}{" "}
-            {q.limits.allergens?.length ? " · Avoid " + q.limits.allergens.map(label).join(", ") : ""}
+            {q.limits.allergens?.length ? " · Avoid " + q.limits.allergens.map(allergenName).join(", ") : ""}
           </p>
-          {q.proposedLimits && (
-            <p className="warn">
-              {limit ? "Proposed" : "Approved"} for this checkout only · {money(q.proposedLimits.budgetPaise)}{" "}
-              {q.proposedLimits.maxEtaMinutes !== null && " · " + q.proposedLimits.maxEtaMinutes + " min"}
-            </p>
-          )}
+          <LimitDetails q={q} />
           <small>
             Cross-contact is possible. Expires at {new Date(q.expiresAt).toLocaleTimeString("en-IN")}.
           </small>
         </>
       )}
-      {high && <p className="warn">Orders over ₹2,000 require separate confirmation.</p>}
+      {high && <p className="orange">Orders over ₹2,000 need a second confirmation.</p>}
+      {cancel && <p>Cancellation ends this simulated delivery and can’t be undone.</p>}
       <small>Simulated order · No payment will be taken</small>
       <div className="actions">
         <button disabled={busy || (high && !amount && !q)} className="primary" onClick={() => choose(true)}>
@@ -366,8 +512,14 @@ export function Consent({
             : cancel
               ? "Yes, cancel order"
               : limit
-                ? "Approve limits"
-                : "Confirm order"}
+                ? both
+                  ? "Approve +" + money(increase) + " and +" + extra + " min"
+                  : increase
+                    ? "Approve " + money(increase) + " increase"
+                    : "Allow " + extra + " more min"
+                : q
+                  ? "Confirm " + money(q.totalPaise) + " order"
+                  : "Confirm order"}
         </button>
         {!cancel && (
           <button disabled={busy} onClick={() => choose(false, true)}>
@@ -375,7 +527,15 @@ export function Consent({
           </button>
         )}
         <button disabled={busy} onClick={() => choose(false)}>
-          {cancel ? "Keep order" : "Cancel"}
+          {cancel
+            ? "Keep order"
+            : limit
+              ? both
+                ? "Keep original limits"
+                : increase
+                  ? "Keep original budget"
+                  : "Keep original deadline"
+              : "Cancel"}
         </button>
       </div>
     </section>
@@ -383,6 +543,37 @@ export function Consent({
 }
 
 const steps = ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED"];
+const stageIcons: Record<string, typeof Check> = {
+  PLACED: ReceiptText,
+  ACCEPTED: Store,
+  PREPARING: ChefHat,
+  OUT_FOR_DELIVERY: Bike,
+  DELIVERED: PackageCheck,
+  CANCELLED: CircleX,
+};
+function Timeline({ order }: { order: Order }) {
+  const stages = order.status === "CANCELLED" ? (order.events?.map((e) => e.status) ?? ["CANCELLED"]) : steps;
+  const active = stages.indexOf(order.status);
+  return (
+    <ol className="timeline" aria-label="Order progress">
+      {stages.map((s, i) => {
+        const Icon = stageIcons[s] ?? Clock3;
+        const event = order.events?.find((e) => e.status === s);
+        return (
+          <li
+            key={s}
+            className={i < active ? "complete" : i === active ? "now" : ""}
+            aria-current={i === active ? "step" : undefined}
+          >
+            <span>{i < active ? <Check aria-label="Complete" /> : <Icon />}</span>
+            {label(s)}
+            {event && <time dateTime={event.at}>{date(event.at)}</time>}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 export function Tracking({ id, send, busy }: { id: string; send: Send; busy: boolean }) {
   const [order, setOrder] = useState<Order>(),
     [error, setError] = useState(false);
@@ -394,7 +585,10 @@ export function Tracking({ id, send, busy }: { id: string; send: Send; busy: boo
       source = new EventSource("/api/orders/" + id + "/events");
       source.addEventListener("status", (e) => {
         const update = JSON.parse(e.data);
-        setOrder((old) => old && { ...old, status: update.status, cancellable: update.cancellable });
+        setOrder(
+          (old) =>
+            old && { ...old, status: update.status, cancellable: update.cancellable, events: update.events },
+        );
         if (["DELIVERED", "CANCELLED"].includes(update.status)) source?.close();
       });
       source.onerror = () => {
@@ -424,16 +618,14 @@ export function Tracking({ id, send, busy }: { id: string; send: Send; busy: boo
     };
   }, [id]);
   return (
-    <section className="quote" aria-live="polite">
+    <section className="quote tracking" aria-live="polite">
       {error && <p>Reconnecting to order updates…</p>}
       {!order ? (
         <div className="skeleton" />
       ) : (
         <>
-          <h3>
-            <Bike />
-            {order.restaurant.name}
-          </h3>
+          <small>Order {orderRef(order.orderId)} · Simulated delivery</small>
+          <h3>{order.restaurant.name}</h3>
           <div className="between">
             <b className="status">{label(order.status)}</b>
             <b>{money(order.totalPaise)}</b>
@@ -443,19 +635,18 @@ export function Tracking({ id, send, busy }: { id: string; send: Send; busy: boo
               {l.quantity} × {l.name}
             </p>
           ))}
-          {order.status !== "CANCELLED" && (
-            <ol>
-              {steps.map((s, i) => (
-                <li key={s} className={i <= steps.indexOf(order.status) ? "passed" : ""}>
-                  {i <= steps.indexOf(order.status) ? <Check /> : <Clock3 />}
-                  {label(s)}
-                </li>
-              ))}
-            </ol>
+          {!["CANCELLED", "DELIVERED"].includes(order.status) && (
+            <div className="eta">
+              <Bike />
+              Estimated delivery{" "}
+              <b>
+                {order.estimatedDeliveryAt
+                  ? date(order.estimatedDeliveryAt)
+                  : order.estimatedDeliveryMinutes + " min"}
+              </b>
+            </div>
           )}
-          <small>
-            Simulated · {date(order.createdAt)} · ETA {order.estimatedDeliveryMinutes} min
-          </small>
+          <Timeline order={order} />
           {order.cancellable ? (
             <button
               className="outline"
@@ -494,6 +685,7 @@ export function PastOrders({
           <button className="past" key={o.orderId} onClick={() => open(o.orderId)}>
             <div>
               {o.restaurant.name}
+              <small>Order {orderRef(o.orderId)}</small>
               <small>
                 {date(o.createdAt)} · {label(o.status)}
               </small>

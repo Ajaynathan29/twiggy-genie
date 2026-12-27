@@ -4,6 +4,7 @@ import type { Call, Emit } from "./mcp-client";
 import { interpret, type Metrics } from "./provider";
 import { usual } from "./memory";
 import { CommerceError } from "../commerce/errors";
+import { orderRef } from "../../order-display";
 
 function quick(text: string): Intent | undefined {
   const t = text.toLowerCase().replace(/[.!]$/, "");
@@ -125,7 +126,7 @@ export async function run(
     emit("tracking", tracked);
     if (action === "cancel" && tracked.cancellable) {
       request(ctx, emit, "cancel");
-      return "Cancel order " + id + " from " + tracked.restaurant.name + "?";
+      return "Cancel order " + orderRef(id) + " from " + tracked.restaurant.name + "?";
     }
     return (
       tracked.status + " · " + tracked.restaurant.name + " · " + tracked.estimatedDeliveryMinutes + " min"

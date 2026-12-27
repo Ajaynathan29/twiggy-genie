@@ -19,6 +19,8 @@ export type Order = {
   status: string;
   estimatedDeliveryMinutes: number;
   createdAt: string;
+  estimatedDeliveryAt?: string;
+  events?: { status: string; at: string }[];
   cancellable: boolean;
   items?: Preview["items"];
 };
@@ -26,7 +28,15 @@ export type Orders = { items: Order[]; page: number; hasMore: boolean };
 export type Recent = { id: string; updatedAt: string; title: string };
 export type Approval = Omit<NonNullable<Chat["button"]>, "approve"> & { expiresAt?: string };
 export type Quote = Omit<Preview, "confirmationId" | "nextAction">;
+export type Restrictions = {
+  diet?: string;
+  allergens?: string[];
+  budget?: number;
+  maxEtaMinutes?: number;
+  maxPrice?: number;
+};
 export type History = {
+  restrictions?: Restrictions;
   id: string;
   cards?: Card[];
   orderId?: string;
@@ -67,13 +77,19 @@ export const diets: Record<string, string> = {
   nonveg: "Nonvegetarian",
 };
 export const label = (s: string) => s.replaceAll("_", " ").toLowerCase();
-export const money = (n: number) =>
-  new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  }).format(n / 100);
+export { money } from "../order-display";
+export const allergenName = (value: string) =>
+  (({ peanut: "peanuts", tree_nut: "tree nuts", egg: "eggs" }) as Record<string, string>)[value] ??
+  label(value);
+export function changes(q: Pick<Quote, "proposedLimits" | "limits">) {
+  const { budgetPaise, maxEtaMinutes } = q.limits;
+  const increase = Math.max(0, (q.proposedLimits?.budgetPaise ?? budgetPaise) - budgetPaise);
+  const extra =
+    maxEtaMinutes === undefined
+      ? 0
+      : Math.max(0, (q.proposedLimits?.maxEtaMinutes ?? maxEtaMinutes) - maxEtaMinutes);
+  return { increase, extra };
+}
 export const date = (s: string) =>
   new Date(s).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 export const problems: Record<string, string> = {
@@ -138,7 +154,7 @@ type Events = {
   tracking: Order;
   text: { text: string };
   error: { code: string; message: string };
-  done: { success: boolean };
+  done: { success: boolean; restrictions?: Restrictions };
 };
 type Frame = { [K in keyof Events]: { event: K; data: Events[K] } }[keyof Events];
 export async function readStream(stream: ReadableStream<Uint8Array>, handle: (f: Frame) => void) {

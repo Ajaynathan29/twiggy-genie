@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 const origin = "http://localhost:3000";
 const high = process.argv.includes("--high");
-const out = "test-results/frontend" + (high ? "-high" : "");
+const out = "test-results/refined" + (high ? "-high" : "");
 async function main() {
   await mkdir(out, { recursive: true });
   const browser = await chromium.launch({ channel: "chrome", headless: true });
@@ -16,6 +16,11 @@ async function main() {
   const btn = (name: string) => page.getByRole("button", { name, exact: true });
   const shot = async (name: string) => {
     await page.evaluate(() => document.fonts.ready);
+    if (["09-limits", "05-checkout", "10-high-value"].includes(name)) {
+      await expect(page.locator(".decision .primary")).toBeInViewport({ ratio: 1 });
+      const button = await page.locator(".decision .primary").boundingBox();
+      expect(button!.y + button!.height).toBeLessThan((await page.locator(".composer").boundingBox())!.y);
+    }
     await page.screenshot({ path: out + "/" + name + ".png" });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     console.log("Captured", name);
@@ -33,6 +38,7 @@ async function main() {
     await page.locator("input[name=password]").fill(password);
   }
   try {
+    if (high) await page.clock.install();
     await page.goto(origin);
     await expect(btn("Sign in")).toBeVisible({ timeout: 45000 });
     await shot("01-authentication");
@@ -91,6 +97,10 @@ async function main() {
     await expect(page.locator(".recent button").first()).toContainText(real ? "Find spicy" : "Peanuts nahi");
     await page.locator(".activity summary").first().click();
     await shot("03-recommendations");
+    const finalAction = btn("Add to cart").last();
+    await finalAction.scrollIntoViewIfNeeded();
+    const bounds = await finalAction.boundingBox();
+    expect(bounds!.y + bounds!.height).toBeLessThan((await page.locator(".composer").boundingBox())!.y);
     await btn("Add to cart").first().click();
     await wait();
     await expect(page.locator(".line")).toHaveCount(1);
@@ -104,33 +114,64 @@ async function main() {
     await expect(page.locator("dialog .stepper")).toHaveText("2");
     await btn("Close").click();
     await page.setViewportSize({ width: 1366, height: 768 });
+    const ordinary = page.getByRole("button", { name: /^Confirm ₹.+ order$/ });
     if (high) {
       await enter("Make it 40");
-      await expect(btn("Approve limits")).toBeVisible();
+      const approve = btn("Approve ₹3,080 increase");
+      await expect(approve).toBeVisible();
+      await expect(page.locator(".proposalTotal")).toContainText("₹3,680");
+      await expect(btn("Checkout")).toHaveCount(0);
       await shot("09-limits");
-      await btn("Approve limits").click();
-      await wait();
-    } else {
       await page.setViewportSize({ width: 390, height: 844 });
       await btn("Open cart").click();
-      await page.getByRole("dialog").getByRole("button",{name:"Checkout"}).click();
+      await page.locator("dialog .saved summary").click();
+      await expect(page.locator("dialog .saved")).toContainText("₹184");
+      await shot("12-mobile-proposal");
+      await btn("Close").click();
+      await btn("Keep original budget").click();
       await wait();
-      await expect(page.getByRole("dialog",{name:"Order review"})).toBeVisible();
+      await page.setViewportSize({ width: 1366, height: 768 });
+      await expect(page.locator(".totals")).toContainText("₹184");
+      await expect(page.locator(".proposalTotal")).toHaveCount(0);
+      await enter("Make it 40");
+      await expect(approve).toBeVisible();
+      await page.clock.fastForward("00:11:00");
+      await expect(approve).toHaveCount(0);
+      await expect(page.locator(".totals")).toContainText("₹184");
+      await expect(btn("Refresh preview")).toBeVisible();
+      await page.clock.setSystemTime(new Date());
+      await enter("Make it 40");
+      await approve.click();
+      await wait();
+    } else {
+      await btn("Checkout").click();
+      await wait();
+      await expect(ordinary).toBeVisible();
+      await page.locator(".desktopcart button[aria-label^=Decrease]").click();
+      await wait();
+      await expect(ordinary).toHaveCount(0);
+      await page.locator(".desktopcart button[aria-label^=Increase]").click();
+      await wait();
+      await page.setViewportSize({ width: 390, height: 844 });
+      await btn("Open cart").click();
+      await page.getByRole("dialog").getByRole("button", { name: "Checkout" }).click();
+      await wait();
+      await expect(page.getByRole("dialog", { name: "Order review" })).toBeVisible();
       await shot("11-mobile-checkout");
       await btn("Close").click();
       await page.setViewportSize({ width: 1366, height: 768 });
       await page.reload();
-      await expect(btn("Confirm order")).toBeVisible();
+      await expect(ordinary).toBeVisible();
       await wait();
     }
-    await expect(btn("Confirm order")).toBeVisible();
+    await expect(ordinary).toBeVisible();
     await shot("05-checkout");
     let confirms = 0;
     page.on("request", (r) => {
       if (r.url().endsWith("/api/chat") && r.method() === "POST" && r.postDataJSON()?.button?.approve)
         confirms++;
     });
-    await btn("Confirm order").evaluate((el) => {
+    await ordinary.evaluate((el) => {
       (el as HTMLButtonElement).click();
       (el as HTMLButtonElement).click();
     });
@@ -143,6 +184,12 @@ async function main() {
       await wait();
     }
     await expect(btn("Cancel order")).toBeVisible();
+    await expect(page.locator(".tracking")).toContainText(/Order #TG-[0-9A-F]{8}/);
+    await expect(page.locator(".tracking time").first()).toBeVisible();
+    await expect(page.locator(".turn").last()).not.toContainText(
+      /[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}/i,
+    );
+    await expect(page.locator(".desktopcart .empty")).toBeVisible();
     expect(confirms).toBe(high ? 2 : 1);
     await page.locator(".quote").last().scrollIntoViewIfNeeded();
     await shot("06-tracking");
@@ -151,6 +198,7 @@ async function main() {
     await btn("Yes, cancel order").click();
     await wait();
     await expect(page.locator(".status").last()).toHaveText("cancelled");
+    await shot("13-cancelled");
     await page.reload();
     await expect(page.locator(".status").last()).toHaveText("cancelled");
     await btn("Order history").click();

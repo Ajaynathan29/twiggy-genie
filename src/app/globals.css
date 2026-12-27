@@ -994,14 +994,304 @@ details[open] summary .lucide-chevron-down {
   padding: 6px 0;
   color: var(--muted);
 }
-.quote li.passed {
-  color: var(--green);
-  font-weight: 600;
+.quote .timeline {
+  margin: 12px 0;
 }
-.quote li.passed svg {
+.timeline li {
+  position: relative;
+  min-height: 39px;
+}
+.timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(50% + 13px);
+  bottom: -7px;
+  left: 12px;
+  border-left: 2px dotted var(--line);
+}
+.timeline li.complete::after {
+  border-left: 2px solid #84b79f;
+}
+.timeline li span {
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: #e3f4ea;
-  padding: 2px;
+  background: #f4f3ef;
+  display: grid;
+  place-items: center;
+}
+.timeline li .lucide {
+  width: 15px;
+  height: 15px;
+}
+.timeline .complete span {
+  background: #e5f6ec;
+  color: var(--green);
+}
+.timeline .now {
+  font-weight: 650;
+  color: var(--green);
+}
+.timeline .now span {
+  background: var(--green);
+  color: white;
+  box-shadow: 0 0 0 3px #eaf6ef;
+}
+.timeline time {
+  font-size: 12px;
+  font-weight: 450;
+  margin-left: auto;
+  color: var(--muted);
+  text-transform: none;
+}
+.eta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  background: #eaf6ef;
+  color: #185f40;
+  padding: 11px 13px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.eta b {
+  margin-left: auto;
+  font-size: 15px;
+}
+.tracking h3 {
+  margin-bottom: 6px;
+}
+.tracking .status {
+  color: var(--green);
+}
+.tracking .between {
+  margin: 5px 0;
+}
+.proposal .cartlines {
+  padding-top: 22px;
+}
+.proposedLine {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+.proposedLine small {
+  margin-top: 3px;
+}
+.proposalTotal {
+  border-top: 1px dashed #dccfc6;
+  padding-top: 15px;
+  margin-bottom: 16px;
+  font-weight: 550;
+}
+.proposalTotal b {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.limitInfo {
+  padding: 12px 14px;
+  background: #fff4e8;
+  border-radius: 12px;
+  color: #883711;
+  font-size: 14px;
+}
+.limitInfo.granted {
+  background: #ebf6ed;
+  color: #185f40;
+}
+.limitInfo div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: space-between;
+}
+.limitInfo div + div {
+  margin-top: 5px;
+}
+.limitInfo small,
+.quote .limitInfo small {
+  color: inherit;
+  margin: 7px 0 0;
+}
+.saved {
+  border-block: 1px solid var(--line);
+  margin: 22px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.saved summary {
+  min-height: 50px;
+  width: 100%;
+  font-weight: 550;
+  color: #59554e;
+  gap: 8px;
+}
+.saved summary svg:last-child {
+  margin-left: auto;
+}
+.saved div {
+  margin-bottom: 12px;
+}
+.decision {
+  max-width: 555px;
+}
+.decision h3 svg {
+  color: var(--accent);
+  width: 22px;
+  height: 22px;
+}
+.decision.high h3 svg,
+.decision.cancel h3 svg {
+  color: var(--dark);
+}
+.decision.purchase h3 svg {
+  color: var(--green);
+}
+.decision.cancel .primary {
+  background: #a63220;
+}
+.decision .actions {
+  gap: 4px;
+}
+.decision .actions button {
+  padding: 11px 12px;
+}
+.decision .actions button:last-child {
+  color: var(--muted);
+}
+.quote.decision .sum {
+  font-size: 19px;
+}
+.top button.preferences {
+  margin-left: auto;
+  gap: 6px;
+  height: auto;
+  flex-wrap: wrap;
+  justify-content: end;
+}
+.preferences span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  border-radius: 18px;
+  padding: 6px 10px;
+  background: white;
+  border: 1px solid var(--line);
+}
+.preferences span:first-child {
+  background: #eaf4eb;
+  color: var(--green);
+  border-color: transparent;
+}
+.preferences span.extra {
+  background: var(--soft);
+  color: var(--dark);
+}
+.preferences .lucide {
+  width: 15px;
+  height: 15px;
+}
+dialog.limits h3 {
+  margin: 18px 0 5px;
+}
+dialog.limits small {
+  margin: 16px 0;
+}
+.dishhead h4 {
+  font-size: 17px;
+  line-height: 1.3;
+  margin: 5px 0;
+}
+.dishhead {
+  gap: 14px;
+}
+.dishhead .dishFacts {
+  gap: 5px 10px;
+  color: #534e47;
+}
+.dishFacts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.dishFacts span:first-child {
+  font-weight: 650;
+}
+.dishFacts .lucide {
+  width: 14px;
+  height: 14px;
+}
+.dishFacts .lucide-flame {
+  color: var(--dark);
+}
+.dish > p {
+  margin: 4px 0;
+  color: #605d56;
+}
+.dish > p strong {
+  font-weight: 550;
+  color: #3d3934;
+}
+.dish .between b {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+.dish .outline {
+  min-height: 42px;
+  font-size: 14px;
+  background: var(--soft);
+}
+.dish .outline:enabled:hover {
+  color: white;
+  background: var(--dark);
+}
+.activity[open] {
+  max-width: 510px;
+  padding: 6px 13px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.activity .trace {
+  margin: 5px 0;
+  padding: 8px 0;
+  border-left: none;
+  border-top: 1px solid var(--line);
+}
+.trace .between {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.trace .between span {
+  display: flex;
+  align-items: center;
+  color: var(--green);
+  gap: 4px;
+  font-size: 12px;
+}
+.trace .between span.failed {
+  color: #a63220;
+}
+.trace svg {
+  width: 14px;
+  height: 14px;
+}
+.trace small {
+  margin-top: 4px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.trace code {
+  margin-right: auto;
+}
+.dishes {
+  padding-bottom: 10px;
+}
+.scroll {
+  scroll-padding-block: 16px;
 }
 dialog {
   border: none;
@@ -1220,13 +1510,59 @@ dialog.cart {
   }
 }
 @media (max-width: 700px) {
+  .chat .top {
+    height: auto;
+    min-height: 86px;
+    flex-wrap: wrap;
+    padding: 6px 12px 10px;
+    gap: 1px 7px;
+  }
+  .top .showcart {
+    margin-left: auto;
+  }
+  .top button.preferences {
+    order: 5;
+    width: 100%;
+    justify-content: center;
+    gap: 4px;
+  }
+  .preferences span {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+  .preferences span .lucide {
+    display: none;
+  }
+  .top .location {
+    flex: 1;
+    justify-content: start;
+  }
+  .cart .proposal .cartlines {
+    padding-top: 7px;
+  }
+  .decision .actions button {
+    flex: auto;
+  }
+  .tracking .eta b {
+    font-size: 13px;
+  }
+  .timeline time {
+    font-size: 11px;
+  }
   dialog.review {
     margin: auto 0 0;
-    width:100%;
-    border-radius:22px 22px 0 0;
+    width: 100%;
+    border-radius: 22px 22px 0 0;
   }
-  .review .quote {padding:0;border:none;box-shadow:none}
-  .review .modalhead h2 {font-size:16px;color:var(--muted)}
+  .review .quote {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .review .modalhead h2 {
+    font-size: 16px;
+    color: var(--muted);
+  }
   .auth {
     display: flex;
     flex-direction: column;

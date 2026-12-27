@@ -2,7 +2,7 @@ import { z } from "zod";
 import { chat } from "../../../schemas/chat";
 import { protectedRoute, body, failure, json } from "../../../server/auth/http";
 import { trustedOrigin } from "../../../server/auth/session";
-import { begin, finish, history, ChatConflict } from "../../../server/agent/conversation";
+import { begin, finish, history, ChatConflict, restrictions } from "../../../server/agent/conversation";
 import { mcp } from "../../../server/agent/mcp-client";
 import { run } from "../../../server/agent/orchestrator";
 import { AgentError, type Metrics } from "../../../server/agent/provider";
@@ -91,7 +91,7 @@ export function POST(req: Request) {
           await client.close().catch(() => {});
           const meta = { ...metrics, success, firstResponseMs, totalMs: elapsed(), cost: null };
           console.info(JSON.stringify({ event: "agent_turn", ...meta }));
-          send("done", meta);
+          send("done", { ...meta, restrictions: restrictions(job.context) });
           if (!stop.signal.aborted) controller.close();
         }
       },

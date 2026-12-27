@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import {
   ArrowUp,
   ArrowUpRight,
@@ -18,11 +18,13 @@ import {
   X,
   LoaderCircle,
   ShieldCheck,
+  ShieldAlert,
+  Wallet,
 } from "lucide-react";
 import { Logo, Mark, Genie, Food } from "./art";
 import { ProfileForm } from "./account";
 import { Activity, Dish, Consent, Tracking, CartView, PastOrders } from "./commerce";
-import { diets, label, money, type User, type Profile } from "./client";
+import { diets, label, money, allergenName, type User, type Profile } from "./client";
 import { useChat } from "./use-chat";
 
 function Modal({
@@ -64,12 +66,18 @@ function Modal({
     </dialog>
   );
 }
-function Review({children}:{children:ReactNode}){
+function Review({ children }: { children: ReactNode }) {
   // Turns arrive only after session restoration. Closing the sheet keeps the review in chat.
-  const [sheet,setSheet]=useState(()=>window.matchMedia("(max-width:700px)").matches)
-  return sheet ? <Modal kind="review" title="Order review" close={()=>setSheet(false)}>{children}</Modal> : children
+  const [sheet, setSheet] = useState(() => window.matchMedia("(max-width:700px)").matches);
+  return sheet ? (
+    <Modal kind="review" title="Order review" close={() => setSheet(false)}>
+      {children}
+    </Modal>
+  ) : (
+    children
+  );
 }
-type Panel = "menu" | "cart" | "prefs" | "settings" | "orders" | "tracking" | "";
+type Panel = "menu" | "cart" | "prefs" | "settings" | "orders" | "tracking" | "limits" | "";
 const titles = {
   menu: "Navigation",
   cart: "Your cart",
@@ -77,7 +85,24 @@ const titles = {
   settings: "Account settings",
   orders: "Order history",
   tracking: "Order details",
+  limits: "Active preferences",
 };
+function useExpired(deadline?: string) {
+  const end = deadline ? Date.parse(deadline) : Infinity;
+  return useSyncExternalStore(
+    (notify) => {
+      if (!deadline || !(end > Date.now())) return () => {};
+      const timer = setTimeout(notify, end - Date.now() + 1);
+      document.addEventListener("visibilitychange", notify);
+      return () => {
+        clearTimeout(timer);
+        document.removeEventListener("visibilitychange", notify);
+      };
+    },
+    () => !(end > Date.now()),
+    () => false,
+  );
+}
 export default function Workspace({
   user,
   profile,
@@ -96,8 +121,19 @@ export default function Workspace({
     [track, setTrack] = useState("");
   const scroll = useRef<HTMLDivElement>(null),
     input = useRef<HTMLTextAreaElement>(null);
-  const first = user.name.split(" ")[0],
-    count = cart?.items.reduce((s, i) => s + i.quantity, 0) ?? 0;
+  const first = user.name.split(" ")[0];
+  const { restrictions: r } = chat;
+  const additional = [
+    r.diet && r.diet !== profile.diet ? diets[r.diet] : "",
+    ...(r.allergens ?? [])
+      .filter((a) => !profile.allergens.includes(a))
+      .map((a) => "Avoid " + allergenName(a)),
+    r.budget !== undefined && Math.round(r.budget * 100) < profile.default_budget_paise
+      ? money(Math.round(r.budget * 100)) + " budget"
+      : "",
+    r.maxPrice !== undefined ? money(Math.round(r.maxPrice * 100)) + " per dish" : "",
+    r.maxEtaMinutes !== undefined ? r.maxEtaMinutes + " min maximum" : "",
+  ].filter(Boolean);
   const prompts = [
     [
       "rice",
@@ -121,7 +157,11 @@ export default function Workspace({
     const box = scroll.current;
     if (!box || !stickRef.current) return;
     const last = box.lastElementChild as HTMLElement | null;
-    if (last) box.scrollTop = Math.min(box.scrollHeight - box.clientHeight, last.offsetTop - 10);
+    if (!last) return;
+    // Start long recommendation lists at the first card, but keep consent actions above the composer.
+    box.scrollTop = last.querySelector(".decision")
+      ? box.scrollHeight
+      : Math.min(box.scrollHeight - box.clientHeight, last.offsetTop - 10);
   }, [turns, stickRef]);
   function select(id: string) {
     setPanel("");
@@ -197,10 +237,27 @@ export default function Workspace({
       </div>
     </nav>
   );
-  const last=turns.at(-1)
-  const quote=last?.preview??(last?.approval?.kind==="high"?turns.at(-2)?.preview:undefined)
-  const staged=quote&&cart&&quote.totalPaise!==cart.totals.totalPaise?quote.totalPaise:undefined
-  const basket = <CartView cart={cart} send={send} busy={busy} city={profile.city} checkout={checkout} staged={staged}/>;
+  const last = turns.at(-1);
+  const reviewIndex = last?.loading && !last.approval ? turns.length - 2 : turns.length - 1;
+  const review = turns[reviewIndex];
+  const quote =
+    review?.preview ?? (review?.approval?.kind === "high" ? turns[reviewIndex - 1]?.preview : undefined);
+  const expired = useExpired(review?.approval?.expiresAt);
+  const stale = expired || !!(quote && cart && quote.cartVersion !== cart.version);
+  const pending = !!review?.approval && review.approval.kind !== "cancel" && !stale;
+  const proposal = pending && quote?.proposedLimits ? quote : undefined;
+  const count = (proposal?.items ?? cart?.items)?.reduce((s, i) => s + i.quantity, 0) ?? 0;
+  const basket = (
+    <CartView
+      cart={cart}
+      send={send}
+      busy={busy}
+      city={profile.city}
+      checkout={checkout}
+      proposal={proposal}
+      pending={pending}
+    />
+  );
   let lastCards = -1,
     lastOrder = -1;
   turns.forEach((t, i) => {
@@ -222,10 +279,29 @@ export default function Workspace({
             </span>
             <ChevronDown />
           </button>
-          <button className="diet" disabled={busy} onClick={() => setPanel("prefs")}>
-            <Leaf />
-            {diets[profile.diet]}
-            {profile.allergens.length > 0 && " +" + profile.allergens.length}
+          <button
+            className="preferences"
+            aria-haspopup="dialog"
+            aria-label="View active preferences"
+            onClick={() => setPanel("limits")}
+          >
+            <span>
+              <Leaf />
+              {diets[profile.diet]}
+            </span>
+            {profile.allergens.length > 0 && (
+              <span>
+                <ShieldAlert />
+                Avoid {allergenName(profile.allergens[0])}
+                {profile.allergens.length > 1 && " +" + (profile.allergens.length - 1)}
+              </span>
+            )}
+            <span>
+              <Wallet />
+              {money(profile.default_budget_paise)} budget
+            </span>
+            {additional.length > 0 && <span className="extra">Chat · {additional.length}</span>}
+            <ChevronDown />
           </button>
           <button className="icon showcart" aria-label="Open cart" onClick={() => setPanel("cart")}>
             <ShoppingBag />
@@ -322,15 +398,17 @@ export default function Workspace({
                     )
                   )}
                   {latest && t.approval && (
-                    <Review key={t.approval.requestId}><Consent
-                      a={t.approval}
-                      q={quote}
-                      amount={t.amount}
-                      version={cart?.version}
-                      busy={busy}
-                      send={send}
-                      edit={edit}
-                    /></Review>
+                    <Review key={t.approval.requestId}>
+                      <Consent
+                        a={t.approval}
+                        q={quote}
+                        amount={t.amount}
+                        stale={stale}
+                        busy={busy}
+                        send={send}
+                        edit={edit}
+                      />
+                    </Review>
                   )}
                   {i === lastOrder && t.orderId && !t.approval && (
                     <Tracking id={t.orderId} send={send} busy={busy} />
@@ -344,8 +422,9 @@ export default function Workspace({
           {count > 0 && (
             <button className="cartbar" onClick={() => setPanel("cart")}>
               <ShoppingBag />
-              {count} {count === 1 ? "item" : "items"} · {money(cart!.totals.totalPaise)}
-              <b>View cart</b>
+              {count} {count === 1 ? "item" : "items"} ·{" "}
+              {money(proposal?.totalPaise ?? cart!.totals.totalPaise)}
+              <b>{proposal ? "View proposal" : "View cart"}</b>
             </button>
           )}
           <div className="composer">
@@ -394,14 +473,37 @@ export default function Workspace({
       </main>
       <aside className="desktopcart">{basket}</aside>
       {panel && (
-        <Modal key={panel} kind={panel} title={titles[panel]} close={() => setPanel("")}>
-          {panel === "cart" && !busy && (turns.at(-1)?.approval || turns.at(-1)?.error || chat.notice) && (
+        <Modal
+          key={panel}
+          kind={panel}
+          title={panel === "cart" && proposal ? "Checkout proposal" : titles[panel]}
+          close={() => setPanel("")}
+        >
+          {panel === "cart" && !busy && (pending || turns.at(-1)?.error || chat.notice) && (
             <div className="notice">
               {turns.at(-1)?.error || chat.notice || "Genie needs your approval."}
               <button onClick={() => setPanel("")}>Review chat</button>
             </div>
           )}
-          {panel === "menu" ? (
+          {panel === "limits" ? (
+            <>
+              <h3>Saved profile</h3>
+              <p>
+                {diets[profile.diet]} · {money(profile.default_budget_paise)} budget
+              </p>
+              <p>
+                {profile.allergens.length
+                  ? "Avoid " + profile.allergens.map(allergenName).join(", ")
+                  : "No listed exclusions"}
+              </p>
+              <h3>Added in this chat</h3>
+              <p>{additional.join(" · ") || "No additional restrictions"}</p>
+              <small>Profile restrictions always apply. Kitchen cross-contact is possible.</small>
+              <button className="outline" disabled={busy} onClick={() => setPanel("prefs")}>
+                Edit profile
+              </button>
+            </>
+          ) : panel === "menu" ? (
             nav
           ) : panel === "cart" ? (
             basket

@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { orderRef, receiptText } from "../../order-display";
 import type { Chat, Context, Preview } from "../../schemas/chat";
 import { approveOrder } from "../commerce/checkout";
 import { CommerceError } from "../commerce/errors";
@@ -85,7 +86,7 @@ export async function decide(
   if (p.kind === "cancel" && ctx.orderId) {
     const result = await call("cancel_order", { orderId: ctx.orderId });
     emit("tracking", result);
-    return result.orderId + " · " + result.status;
+    return "Order " + orderRef(result.orderId) + " cancelled.";
   }
   const q = p.preview;
   if (!q || !(Date.parse(q.expiresAt) > Date.now())) throw new CommerceError("CONFIRMATION_EXPIRED");
@@ -119,10 +120,5 @@ export async function decide(
   delete ctx.selected;
   delete ctx.swap;
   emit("receipt", receipt);
-  return (
-    (ctx.language === "hi" ? "Order ho gaya! " : "Order placed. ") +
-    receipt.orderId +
-    " · " +
-    money(receipt.totalPaise)
-  );
+  return receiptText(receipt.orderId, receipt.totalPaise, ctx.language === "hi");
 }

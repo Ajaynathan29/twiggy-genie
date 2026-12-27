@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { displayReply } from "../order-display";
+import type { Restrictions } from "./client";
 import {
   api,
   check,
@@ -15,6 +17,7 @@ import {
 
 export function useChat(user: string) {
   const [id, setId] = useState(""),
+    [restrictions, setRestrictions] = useState<Restrictions>({}),
     [turns, setTurns] = useState<Turn[]>([]),
     [recent, setRecent] = useState<Recent[]>(),
     [cart, setCart] = useState<Cart>(),
@@ -50,18 +53,20 @@ export function useChat(user: string) {
     async (key: string) => {
       if (!key) {
         remember("");
+        setRestrictions({});
         setTurns([]);
         return;
       }
       const h = await api<History>("chat?conversationId=" + encodeURIComponent(key));
       remember(key);
+      setRestrictions(h.restrictions ?? {});
       setTurns(
         h.turns.map((t, i) => {
           const current = i === h.turns.length - 1;
           return {
             key: t.clientMessageId,
             message: t.message,
-            reply: t.reply ?? "This reply was interrupted. Check your cart and orders.",
+            reply: displayReply(t.reply ?? "This reply was interrupted. Check your cart and orders."),
             traces: [],
             ...(current && {
               approval: h.approval,
@@ -190,6 +195,8 @@ export function useChat(user: string) {
             recover = ["TOOL_FAILED", "TOOL_TIMEOUT", "INTERRUPTED", "CHAT_FAILED"].includes(f.data.code);
             break;
           case "done":
+            current.reply = displayReply(current.reply);
+            if (f.data.restrictions) setRestrictions(f.data.restrictions);
             current.loading = false;
             break;
         }
@@ -220,6 +227,7 @@ export function useChat(user: string) {
   };
   return {
     id,
+    restrictions,
     turns,
     recent,
     cart,
