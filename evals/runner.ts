@@ -64,6 +64,7 @@ const done = z.object({
   model: z.literal(model).optional(),
   firstResponseMs: z.number().optional(),
   modelMs: z.number().optional(),
+  retried: z.boolean().optional(),
   inputTokens: z.number().optional(),
   outputTokens: z.number().optional(),
   thinkingTokens: z.number().optional(),

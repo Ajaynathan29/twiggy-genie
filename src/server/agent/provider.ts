@@ -10,6 +10,7 @@ export type Metrics = {
   totalTokens?: number;
   thinkingTokens?: number;
   modelMs?: number;
+  retried?: boolean;
   toolCalls: number;
 };
 const system = `Extract one action for Indian food ordering in English or Hinglish. Call interpret once.
@@ -18,7 +19,7 @@ Return only fields explicitly requested in the latest message. Never invent IDs,
 name is restaurant, search is specific dish name only. INR budget for total, maxPrice per item.
 Omit cuisine unless literally named. Spicy veg food is not a cuisine.
 Spicy means minSpice 3. Less spicy means milder. Diet vegetarian = veg. Include every excluded allergen.
-Use find for preferences or browsing. Show for inspecting numbered options (selection is one based).
+Use find for browsing, including show me food from a named restaurant. Use show only to inspect a previous option (selection is one based).
 Add that = add without search. Make it two / isko do kar do = set_quantity 2. Swap = replace.
 Cart totals = cart. Checkout only requests preview. Ambiguous, unsafe or unsupported allergies = clarify.
 Use hi for Hinglish. Never infer approval.`;
@@ -28,10 +29,10 @@ export async function interpret(message: string, ctx: Context, signal: AbortSign
   const model = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
   if (!/^gemini-[a-z0-9.-]+$/.test(model)) throw new AgentError("MODEL_UNAVAILABLE");
   metrics.model = model;
-  const deadline = AbortSignal.timeout(15000);
+  const deadline = AbortSignal.timeout(providerBudget(process.env.GEMINI_TIMEOUT_MS));
   const start = performance.now();
   try {
-    const result = await generateText({
+    const extract = (attempt: AbortSignal) => generateText({
       model: google(model),
       system,
       prompt: JSON.stringify({ previous: ctx.state, question: ctx.clarification, message }),
@@ -41,9 +42,21 @@ export async function interpret(message: string, ctx: Context, signal: AbortSign
         model === "gemini-3.1-flash-lite"
           ? { google: { thinkingConfig: { thinkingLevel: "minimal" } } }
           : undefined,
-      maxRetries: 1,
+      maxRetries: 0,
       maxOutputTokens: 600,
-      abortSignal: AbortSignal.any([signal, deadline]),
+      abortSignal: AbortSignal.any([signal, deadline, attempt]),
+    });
+    const first = AbortSignal.timeout(7500);
+    const result = await extract(first).catch(async error => {
+      const transient = APICallError.isInstance(error)
+        ? [502, 503, 504].includes(error.statusCode ?? 0) && !error.responseHeaders?.["retry-after"]
+        : first.aborted;
+      if (!transient || signal.aborted || deadline.aborted) throw error;
+      await new Promise(resolve => setTimeout(resolve, 250 + Math.random() * 250));
+      signal.throwIfAborted();
+      deadline.throwIfAborted();
+      metrics.retried = true;
+      return extract(deadline);
     });
     const { inputTokens, outputTokens, totalTokens } = result.usage;
     Object.assign(metrics, { inputTokens, outputTokens, totalTokens,
@@ -72,4 +85,9 @@ export async function interpret(message: string, ctx: Context, signal: AbortSign
   } finally {
     metrics.modelMs = Math.round(performance.now() - start);
   }
+}
+
+export function providerBudget(value?: string) {
+  const ms = Number(value);
+  return Number.isInteger(ms) && ms >= 12000 && ms <= 20000 ? ms : 15000;
 }

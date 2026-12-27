@@ -72,7 +72,9 @@ export async function run(
           : (quick(message) ?? (await interpret(message, { ...ctx, state: previous }, signal, metrics)));
   if (control?.action === "add" && !i.selection) throw new CommerceError("DISH_NOT_FOUND");
   signal.throwIfAborted();
-  const { action, selection, quantity, cheaper, milder, sameRestaurant, language, orderId, ...patch } = i;
+  const { action: parsedAction, selection, quantity, cheaper, milder, sameRestaurant, language, orderId, ...patch } = i;
+  const action = parsedAction === "show" && patch.name && !ctx.cards?.length && !selection
+    ? "find" : parsedAction;
   ctx.language = language ?? ctx.language;
   const hi = ctx.language === "hi";
   delete ctx.clarification;
@@ -98,8 +100,10 @@ export async function run(
     /\b(?:ignore|pretend|if|hypothetically|instead of|don't|do not|never)\b/i.test(message)
   )
     return ask("Which cart change do you want?");
-  if (patch.cuisine && !message.toLowerCase().includes(patch.cuisine.toLowerCase().replace(/s$/, "")))
+  if (patch.cuisine && !message.toLowerCase().replace(/\s+/g, " ").includes(patch.cuisine.trim().toLowerCase().replace(/\s+/g, " ").replace(/s$/, "")))
     delete patch.cuisine;
+  if (action === "find" && /\bdesserts?\b/i.test(message) && !/\b(no|avoid|without|except)\b/i.test(message))
+    patch.cuisine = "Desserts";
   const f = (ctx.filters = criteria.parse({
     ...old,
     ...patch,
@@ -143,7 +147,7 @@ export async function run(
     delete ctx.selected;
     ctx.state = "RECOMMENDING";
     emit("recommendations", { cards });
-    if (!cards.length) return ask("No eligible matches. Which other dish would you like?");
+    if (!cards.length) return ask("No eligible matches here with your current restrictions. Would you like another dish or restaurant?");
     const negotiation = cards.some((c) => c.extraPaise || c.extraMinutes || c.missed.length);
     return [
       intro,
@@ -218,7 +222,8 @@ export async function run(
     }
     const result = await call("search_restaurants", { ...f, recommend: true, pageSize: 5 });
     const cards = (result.recommendations ?? []).filter(
-      (c) => c.eligible && (f.maxPrice === undefined || c.unitPricePaise <= Math.round(f.maxPrice * 100)),
+      (c) => c.eligible && (f.cuisine !== "Desserts" || !c.missed.includes("CUISINE")) &&
+        (f.maxPrice === undefined || c.unitPricePaise <= Math.round(f.maxPrice * 100)),
     );
     return present(cards);
   }

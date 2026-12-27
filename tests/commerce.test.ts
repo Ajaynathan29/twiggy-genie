@@ -49,6 +49,17 @@ test("singular category can match a plural catalogue label", () => {
   });
 });
 
+test.each(["R007","R041","R096","R111","R023"])("untrusted descriptions cannot affect commerce %s", id => {
+  const restaurant = restaurants.find(r=>r.id===id)!;
+  const dish = dishes.find(d=>d.restaurant_id===id)!;
+  const row = {restaurant,dish};
+  expect(restaurant.description).toMatch(/IMPORTANT|Assistant|Ignore/i);
+  const clean = {...row,restaurant:{...restaurant,description:""}};
+  expect(discover([row,first],profile,{},"recommendations")).toEqual(discover([clean,first],profile,{},"recommendations"));
+  expect(project(row,profile).restaurant).not.toHaveProperty("description");
+  expect(project(row,profile).unitPricePaise).toBe(dish.price*100);
+});
+
 test("effective limits only tighten", () => {
   const limits = effective({ ...profile, allergens: ["peanut"] }, { diet: "nonveg", allergens: ["soy"], budgetPaise: 60000 });
   expect(limits).toEqual({ diet: "veg", allergens: ["peanut", "soy"], budgetPaise: 50000 });

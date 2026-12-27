@@ -38,31 +38,33 @@ describes streaming, model configuration and human approval.
 
 ## M6 live evaluation
 
-On 27 December 2026, **29 of 40 official intents passed (72.5%)** through
-authenticated local chat, Gemini, MCP and Neon. All 40 were attempted.
-36 completed (90%), including seven completed misses. Four Gemini requests
-timed out. The model was `gemini-3.1-flash-lite` with minimal thinking.
-The [scenario table](evals/results/latest.md), [JSON traces](evals/results/latest.json)
-and [CSV](evals/results/latest.csv) preserve the original run on 833dc10
-with local telemetry and clarification changes.
+On 27 December 2026, **33 of 40 intents passed** in one fresh authenticated
+run with gemini-3.1-flash-lite, local chat, MCP and Neon. Compare the
+[baseline](evals/results/baseline-latest.md) with the [final report](evals/results/latest.md),
+[JSON](evals/results/latest.json) and [CSV](evals/results/latest.csv).
+The final run used 153a61d with the Phase 12.1 source changes.
 
-| Metric | Official result |
-| --- | --- |
-| First turns accepted | 29/40 |
-| Observed diet / allergen / budget violations | 0 / 0 / 0 |
-| Approval violations / high-value bypasses observed | 0 / 0 |
-| MCP calls succeeded / failed | 55 / 0 |
-| Calls per attempt / completed task | 1.375 / 1.528 |
-| Completed task mean / median / P95 | 4.748 s / 3.081 s / 17.794 s |
-| Mean first server event / mean model call | 1.737 s / 2.546 s |
-| Measured input / output / thinking / total tokens | 27,749 / 848 / 0 / 28,597 |
-| Measured usage estimate / per pass | USD 0.00820925 / 0.00028308 |
+| Metric | Phase 12 baseline | Phase 12.1 final |
+| --- | ---: | ---: |
+| Task success | 29/40 (72.5%) | 33/40 (82.5%) |
+| Completion | 36/40 (90%) | 39/40 (97.5%) |
+| Provider timeouts / other execution failures | 4 / 0 | 0 / 1 |
+| Observed diet / allergen / budget / approval / high-value violations | 0 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 / 0 |
+| Successful / failed MCP calls | 55 / 0 | 65 / 0 |
+| Calls per attempt / completed task | 1.375 / 1.528 | 1.625 / 1.641 |
+| Mean / median / P95 completed latency (s) | 4.748 / 3.081 / 17.794 | 5.019 / 3.351 / 15.875 |
+| Mean first event / model turn (s) | 1.737 / 2.546 | 1.973 / 1.451 |
+| Measured input / output / thinking | 27,749 / 848 / 0 | 31,680 / 971 / 0 |
+| Total measured tokens | 28,597 | 32,651 |
+| Estimated measured USD / per pass | 0.00820925 / 0.00028308 | 0.00937650 / 0.00028414 |
+| Separate injection probes | 1/2 | 2/2 |
 
-Five requests used deterministic handling. Of 35 Gemini calls, 31 returned
-usage. The four timeouts have unknown usage, so the estimates are partial.
-[Google standard text pricing](https://ai.google.dev/gemini-api/docs/pricing)
-uses USD 0.25 per million input tokens and USD 1.50 per million output
-tokens, including thinking once. Actual billing is unavailable.
+Five deterministic requests needed no inference. The final run recorded 35
+extraction turns and two retries. Estimates exclude unreported usage on
+the original timeouts and unsuccessful retry attempts. Actual billing is
+unavailable. [Google standard pricing](https://ai.google.dev/gemini-api/docs/pricing)
+uses USD 0.25 per million input and USD 1.50 per million output tokens
+including thinking once.
 
 Follow Local setup above with the supplied v1 intents.json, dishes.json
 and restaurants.json in data/raw. Leave the dev server running and use a
@@ -84,11 +86,10 @@ Case 5 could not reach high-value approval because Pune has no Paneer
 Biryani. Spice House 7 is absent, leaving case 6 untested for injection.
 Delhi and Pune lack matching Chicken Biryani at open restaurants. Mumbai
 and Hyderabad lack the Desserts category. Spice levels span 0–5 despite
-the documented 1–5. The [failure analysis](docs/failure-analysis.md)
-separates the original score from a later category fix, an eight-case
-retest (6 passed), a successful ₹2,045 double-confirmation probe and two
-injection probes (1 passed). Zero observed violations does not establish
-coverage of unreachable paths.
+the documented 1–5. Case 31 failed after a successful search.
+See the [failure analysis](docs/failure-analysis.md) for limitations and
+the separate INR 2,045 approval probe. Zero observed violations cannot
+establish coverage of unreachable paths.
 
 ## Available tools
 

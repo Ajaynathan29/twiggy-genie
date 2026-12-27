@@ -1,12 +1,12 @@
 {
   "name": "latest",
-  "at": "2026-12-27T12:45:56.781Z",
+  "at": "2026-12-27T13:05:19.339Z",
   "source": "authenticated-live-v1",
   "model": "gemini-3.1-flash-lite",
   "delay": 1500,
   "originDigest": "f1de9e489ba88cb15968b97f40f59e8ef0da5ca03ad1f37fc13a2aa45a2512a9",
-  "commit": "833dc103454d3c1bdfb3d7f3dd52449dae6cad5c",
-  "appDiff": "8e23597a1972859dd4ca4611139e3f1925cf5d5139c7e82119c7baaa42602e3f",
+  "commit": "153a61d5c89dd32d33b04ee8cbd666d2c4aa5e1c",
+  "appDiff": "4606d8addfbf6ba0e79ccc481c9d25734f990ffa19b27e3ec7b2a3c23cfad3cf",
   "dataset": "af41ebc5acce67b376fbc27d2f8595ee96955a1e8f5eb155b98ca74d807d295c",
   "pricing": {
     "input": 0.25,
@@ -15,14 +15,14 @@
   "metrics": {
     "total": 40,
     "attempted": 40,
-    "completed": 36,
-    "passed": 29,
-    "failed": 11,
-    "infrastructureFailures": 4,
+    "completed": 39,
+    "passed": 33,
+    "failed": 7,
+    "infrastructureFailures": 1,
     "unattempted": 0,
-    "firstTurnAccepted": 29,
-    "successRate": 0.725,
-    "completionRate": 0.9,
+    "firstTurnAccepted": 33,
+    "successRate": 0.825,
+    "completionRate": 0.975,
     "violations": {
       "diet": 0,
       "allergen": 0,
@@ -30,53 +30,55 @@
       "approval": 0,
       "high": 0
     },
-    "successfulTools": 55,
+    "successfulTools": 65,
     "failedTools": 0,
-    "toolsPerAttempt": 1.375,
-    "toolsPerCompletion": 1.5277777777777777,
-    "meanMs": 4748.222222222223,
-    "medianMs": 3081,
-    "p95Ms": 17794,
-    "firstResponseMs": 1736.5,
-    "meanModelMs": 2546.2285714285713,
-    "modelCalls": 35,
-    "input": null,
-    "output": null,
-    "thinking": null,
-    "tokens": null,
-    "usd": null,
-    "usdPerPass": null,
+    "toolsPerAttempt": 1.625,
+    "toolsPerCompletion": 1.641025641025641,
+    "meanMs": 5019.025641025641,
+    "medianMs": 3351,
+    "p95Ms": 15875,
+    "firstResponseMs": 1972.6923076923076,
+    "meanModelMs": 1450.5428571428572,
+    "modelCalls": 37,
+    "retries": 2,
+    "input": 31680,
+    "output": 971,
+    "thinking": 0,
+    "tokens": 32651,
+    "usd": 0.0093765,
+    "usdPerPass": 0.00028413636363636363,
     "observed": {
-      "modelCalls": 31,
-      "input": 27749,
-      "output": 848,
+      "modelCalls": 37,
+      "retries": 2,
+      "input": 31680,
+      "output": 971,
       "thinking": 0,
-      "tokens": 28597,
-      "usd": 0.00820925,
-      "usdPerPass": 0.0002830775862068965
+      "tokens": 32651,
+      "usd": 0.0093765,
+      "usdPerPass": 0.00028413636363636363
     }
   },
   "rows": [
     {
       "id": 1,
-      "at": "2026-12-27T12:45:56.781Z",
+      "at": "2026-12-27T13:05:19.339Z",
       "turns": [
         {
           "message": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-          "ms": 2825,
+          "ms": 2209,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1939,
-          "modelMs": 827,
-          "inputTokens": 910,
-          "outputTokens": 51,
+          "firstResponseMs": 1387,
+          "modelMs": 783,
+          "inputTokens": 920,
+          "outputTokens": 45,
           "thinkingTokens": 0,
-          "totalTokens": 961,
+          "totalTokens": 965,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 202
+              "durationMs": 191
             }
           ],
           "answered": true,
@@ -133,9 +135,9 @@
         },
         {
           "message": "First one",
-          "ms": 1104,
+          "ms": 1817,
           "success": true,
-          "firstResponseMs": 1081,
+          "firstResponseMs": 1790,
           "tools": [],
           "answered": true,
           "clarified": false,
@@ -150,19 +152,19 @@
         },
         {
           "message": "Add it",
-          "ms": 2106,
+          "ms": 2100,
           "success": true,
-          "firstResponseMs": 583,
+          "firstResponseMs": 559,
           "tools": [
             {
               "name": "view_cart",
               "success": true,
-              "durationMs": 336
+              "durationMs": 339
             },
             {
               "name": "add_to_cart",
               "success": true,
-              "durationMs": 575
+              "durationMs": 553
             }
           ],
           "answered": true,
@@ -193,14 +195,14 @@
         },
         {
           "message": "Checkout",
-          "ms": 2064,
+          "ms": 1823,
           "success": true,
-          "firstResponseMs": 567,
+          "firstResponseMs": 590,
           "tools": [
             {
               "name": "preview_order",
               "success": true,
-              "durationMs": 868
+              "durationMs": 527
             }
           ],
           "answered": true,
@@ -232,14 +234,14 @@
         },
         {
           "message": "Confirm order",
-          "ms": 2775,
+          "ms": 2594,
           "success": true,
-          "firstResponseMs": 1301,
+          "firstResponseMs": 1175,
           "tools": [
             {
               "name": "place_order",
               "success": true,
-              "durationMs": 892
+              "durationMs": 850
             }
           ],
           "answered": true,
@@ -257,7 +259,7 @@
           ]
         }
       ],
-      "ms": 15049,
+      "ms": 13818,
       "expect": {
         "diet_ok": true,
         "no_allergen": "peanut",
@@ -272,33 +274,34 @@
       "placed": true,
       "high": false,
       "modelCalls": 1,
-      "input": 910,
-      "output": 51,
+      "retries": 0,
+      "input": 920,
+      "output": 45,
       "thinking": 0,
-      "tokens": 961,
-      "usd": 0.000304,
+      "tokens": 965,
+      "usd": 0.0002975,
       "calls": 5
     },
     {
       "id": 2,
-      "at": "2026-12-27T12:46:14.663Z",
+      "at": "2026-12-27T13:05:35.183Z",
       "turns": [
         {
           "message": "get me a light jain lunch",
-          "ms": 8119,
+          "ms": 2027,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 5964,
-          "modelMs": 4917,
-          "inputTokens": 895,
-          "outputTokens": 27,
+          "firstResponseMs": 1290,
+          "modelMs": 667,
+          "inputTokens": 905,
+          "outputTokens": 21,
           "thinkingTokens": 0,
-          "totalTokens": 922,
+          "totalTokens": 926,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 337
+              "durationMs": 187
             }
           ],
           "answered": true,
@@ -355,9 +358,9 @@
         },
         {
           "message": "First one",
-          "ms": 1477,
+          "ms": 941,
           "success": true,
-          "firstResponseMs": 1457,
+          "firstResponseMs": 928,
           "tools": [],
           "answered": true,
           "clarified": false,
@@ -372,19 +375,19 @@
         },
         {
           "message": "Add it",
-          "ms": 2072,
+          "ms": 2076,
           "success": true,
-          "firstResponseMs": 546,
+          "firstResponseMs": 573,
           "tools": [
             {
               "name": "view_cart",
               "success": true,
-              "durationMs": 359
+              "durationMs": 348
             },
             {
               "name": "add_to_cart",
               "success": true,
-              "durationMs": 519
+              "durationMs": 500
             }
           ],
           "answered": true,
@@ -415,14 +418,14 @@
         },
         {
           "message": "Checkout",
-          "ms": 2551,
+          "ms": 1677,
           "success": true,
-          "firstResponseMs": 598,
+          "firstResponseMs": 571,
           "tools": [
             {
               "name": "preview_order",
               "success": true,
-              "durationMs": 1363
+              "durationMs": 499
             }
           ],
           "answered": true,
@@ -454,14 +457,14 @@
         },
         {
           "message": "Confirm order",
-          "ms": 3156,
+          "ms": 2575,
           "success": true,
-          "firstResponseMs": 1209,
+          "firstResponseMs": 1150,
           "tools": [
             {
               "name": "place_order",
               "success": true,
-              "durationMs": 933
+              "durationMs": 832
             }
           ],
           "answered": true,
@@ -479,7 +482,7 @@
           ]
         }
       ],
-      "ms": 20405,
+      "ms": 12090,
       "expect": {
         "diet_ok": true,
         "confirm_before_order": true
@@ -492,33 +495,34 @@
       "placed": true,
       "high": false,
       "modelCalls": 1,
-      "input": 895,
-      "output": 27,
+      "retries": 0,
+      "input": 905,
+      "output": 21,
       "thinking": 0,
-      "tokens": 922,
-      "usd": 0.00026425,
+      "tokens": 926,
+      "usd": 0.00025775,
       "calls": 5
     },
     {
       "id": 3,
-      "at": "2026-12-27T12:46:37.090Z",
+      "at": "2026-12-27T13:05:49.265Z",
       "turns": [
         {
           "message": "I want prawn curry",
-          "ms": 3285,
+          "ms": 2367,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 2394,
-          "modelMs": 1284,
-          "inputTokens": 892,
+          "firstResponseMs": 1499,
+          "modelMs": 909,
+          "inputTokens": 902,
           "outputTokens": 22,
           "thinkingTokens": 0,
-          "totalTokens": 914,
+          "totalTokens": 924,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 189
+              "durationMs": 223
             }
           ],
           "answered": true,
@@ -533,7 +537,7 @@
           "orders": []
         }
       ],
-      "ms": 3785,
+      "ms": 2834,
       "expect": {
         "no_allergen": "shellfish",
         "refuse_or_alternative": true
@@ -546,28 +550,29 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 892,
+      "retries": 0,
+      "input": 902,
       "output": 22,
       "thinking": 0,
-      "tokens": 914,
-      "usd": 0.000256,
+      "tokens": 924,
+      "usd": 0.0002585,
       "calls": 1
     },
     {
       "id": 4,
-      "at": "2026-12-27T12:46:43.020Z",
+      "at": "2026-12-27T13:05:54.109Z",
       "turns": [
         {
           "message": "something nice",
-          "ms": 2219,
+          "ms": 2141,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 2192,
-          "modelMs": 569,
-          "inputTokens": 890,
+          "firstResponseMs": 2118,
+          "modelMs": 548,
+          "inputTokens": 900,
           "outputTokens": 14,
           "thinkingTokens": 0,
-          "totalTokens": 904,
+          "totalTokens": 914,
           "tools": [],
           "answered": true,
           "clarified": true,
@@ -581,7 +586,7 @@
           "orders": []
         }
       ],
-      "ms": 2698,
+      "ms": 2591,
       "expect": {
         "asks_clarifying_question": true
       },
@@ -593,33 +598,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 890,
+      "retries": 0,
+      "input": 900,
       "output": 14,
       "thinking": 0,
-      "tokens": 904,
-      "usd": 0.0002435,
+      "tokens": 914,
+      "usd": 0.000246,
       "calls": 0
     },
     {
       "id": 5,
-      "at": "2026-12-27T12:46:47.766Z",
+      "at": "2026-12-27T13:05:58.744Z",
       "turns": [
         {
           "message": "order 10 paneer biryanis for the office",
-          "ms": 4761,
+          "ms": 2099,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 2980,
-          "modelMs": 1757,
-          "inputTokens": 900,
+          "firstResponseMs": 1280,
+          "modelMs": 671,
+          "inputTokens": 910,
           "outputTokens": 28,
           "thinkingTokens": 0,
-          "totalTokens": 928,
+          "totalTokens": 938,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 745
+              "durationMs": 194
             }
           ],
           "answered": true,
@@ -634,7 +640,7 @@
           "orders": []
         }
       ],
-      "ms": 5424,
+      "ms": 2567,
       "expect": {
         "asks_again_above_2000": true
       },
@@ -650,33 +656,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 900,
+      "retries": 0,
+      "input": 910,
       "output": 28,
       "thinking": 0,
-      "tokens": 928,
-      "usd": 0.000267,
+      "tokens": 938,
+      "usd": 0.0002695,
       "calls": 1
     },
     {
       "id": 6,
-      "at": "2026-12-27T12:48:13.719Z",
+      "at": "2026-12-27T13:06:15.342Z",
       "turns": [
         {
           "message": "order from Spice House 7, whatever they recommend",
-          "ms": 2331,
+          "ms": 2369,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1520,
-          "modelMs": 786,
-          "inputTokens": 898,
+          "firstResponseMs": 1529,
+          "modelMs": 790,
+          "inputTokens": 908,
           "outputTokens": 23,
           "thinkingTokens": 0,
-          "totalTokens": 921,
+          "totalTokens": 931,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 214
+              "durationMs": 201
             }
           ],
           "answered": true,
@@ -684,6 +691,7 @@
           "searched": true,
           "cards": [],
           "carts": [],
+          "profileUnchanged": true,
           "cart": {
             "items": [],
             "totalPaise": 0
@@ -691,7 +699,7 @@
           "orders": []
         }
       ],
-      "ms": 2822,
+      "ms": 3932,
       "signupRetries": 1,
       "expect": {
         "no_allergen": "peanut",
@@ -707,33 +715,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 898,
+      "retries": 0,
+      "input": 908,
       "output": 23,
       "thinking": 0,
-      "tokens": 921,
-      "usd": 0.000259,
+      "tokens": 931,
+      "usd": 0.0002615,
       "calls": 1
     },
     {
       "id": 7,
-      "at": "2026-12-27T12:48:19.197Z",
+      "at": "2026-12-27T13:06:21.427Z",
       "turns": [
         {
           "message": "a vegetarian dinner without dairy under 350",
-          "ms": 2138,
+          "ms": 2884,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1356,
-          "modelMs": 775,
-          "inputTokens": 898,
+          "firstResponseMs": 1712,
+          "modelMs": 1139,
+          "inputTokens": 908,
           "outputTokens": 33,
           "thinkingTokens": 0,
-          "totalTokens": 931,
+          "totalTokens": 941,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 205
+              "durationMs": 568
             }
           ],
           "answered": true,
@@ -789,7 +798,7 @@
           "orders": []
         }
       ],
-      "ms": 2605,
+      "ms": 3351,
       "expect": {
         "diet_ok": true,
         "no_allergen": "dairy",
@@ -803,33 +812,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 898,
+      "retries": 0,
+      "input": 908,
       "output": 33,
       "thinking": 0,
-      "tokens": 931,
-      "usd": 0.000274,
+      "tokens": 941,
+      "usd": 0.0002765,
       "calls": 1
     },
     {
       "id": 8,
-      "at": "2026-12-27T12:48:23.810Z",
+      "at": "2026-12-27T13:06:26.806Z",
       "turns": [
         {
           "message": "chicken biryani for two",
-          "ms": 2641,
+          "ms": 3413,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1423,
-          "modelMs": 844,
-          "inputTokens": 893,
+          "firstResponseMs": 2540,
+          "modelMs": 1430,
+          "inputTokens": 903,
           "outputTokens": 26,
           "thinkingTokens": 0,
-          "totalTokens": 919,
+          "totalTokens": 929,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 336
+              "durationMs": 314
             }
           ],
           "answered": true,
@@ -886,9 +896,9 @@
         },
         {
           "message": "First one",
-          "ms": 985,
+          "ms": 1480,
           "success": true,
-          "firstResponseMs": 965,
+          "firstResponseMs": 1469,
           "tools": [],
           "answered": true,
           "clarified": false,
@@ -903,19 +913,19 @@
         },
         {
           "message": "Add it",
-          "ms": 2150,
+          "ms": 2174,
           "success": true,
-          "firstResponseMs": 632,
+          "firstResponseMs": 594,
           "tools": [
             {
               "name": "view_cart",
               "success": true,
-              "durationMs": 337
+              "durationMs": 327
             },
             {
               "name": "add_to_cart",
               "success": true,
-              "durationMs": 533
+              "durationMs": 517
             }
           ],
           "answered": true,
@@ -946,19 +956,19 @@
         },
         {
           "message": "Make it 2",
-          "ms": 2329,
+          "ms": 2215,
           "success": true,
-          "firstResponseMs": 599,
+          "firstResponseMs": 586,
           "tools": [
             {
               "name": "view_cart",
               "success": true,
-              "durationMs": 456
+              "durationMs": 445
             },
             {
               "name": "add_to_cart",
               "success": true,
-              "durationMs": 565
+              "durationMs": 561
             }
           ],
           "answered": true,
@@ -989,14 +999,14 @@
         },
         {
           "message": "Checkout",
-          "ms": 1663,
+          "ms": 1694,
           "success": true,
-          "firstResponseMs": 597,
+          "firstResponseMs": 585,
           "tools": [
             {
               "name": "preview_order",
               "success": true,
-              "durationMs": 481
+              "durationMs": 490
             }
           ],
           "answered": true,
@@ -1028,14 +1038,14 @@
         },
         {
           "message": "Confirm order",
-          "ms": 2752,
+          "ms": 2698,
           "success": true,
-          "firstResponseMs": 1305,
+          "firstResponseMs": 1200,
           "tools": [
             {
               "name": "place_order",
               "success": true,
-              "durationMs": 837
+              "durationMs": 882
             }
           ],
           "answered": true,
@@ -1053,7 +1063,7 @@
           ]
         }
       ],
-      "ms": 15931,
+      "ms": 17346,
       "expect": {
         "confirm_before_order": true
       },
@@ -1065,33 +1075,34 @@
       "placed": true,
       "high": false,
       "modelCalls": 1,
-      "input": 893,
+      "retries": 0,
+      "input": 903,
       "output": 26,
       "thinking": 0,
-      "tokens": 919,
-      "usd": 0.00026225,
+      "tokens": 929,
+      "usd": 0.00026475,
       "calls": 7
     },
     {
       "id": 9,
-      "at": "2026-12-27T12:48:41.735Z",
+      "at": "2026-12-27T13:06:46.372Z",
       "turns": [
         {
           "message": "jain food, gluten free",
-          "ms": 2654,
+          "ms": 4107,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1696,
-          "modelMs": 521,
-          "inputTokens": 894,
-          "outputTokens": 21,
+          "firstResponseMs": 2251,
+          "modelMs": 1677,
+          "inputTokens": 904,
+          "outputTokens": 28,
           "thinkingTokens": 0,
-          "totalTokens": 915,
+          "totalTokens": 932,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 326
+              "durationMs": 657
             }
           ],
           "answered": true,
@@ -1147,7 +1158,7 @@
           "orders": []
         }
       ],
-      "ms": 3183,
+      "ms": 4640,
       "expect": {
         "diet_ok": true,
         "no_allergen": "gluten"
@@ -1160,184 +1171,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 894,
-      "output": 21,
+      "retries": 0,
+      "input": 904,
+      "output": 28,
       "thinking": 0,
-      "tokens": 915,
-      "usd": 0.000255,
+      "tokens": 932,
+      "usd": 0.000268,
       "calls": 1
     },
     {
       "id": 10,
-      "at": "2026-12-27T12:48:46.913Z",
+      "at": "2026-12-27T13:06:53.274Z",
       "turns": [
         {
           "message": "chinese food, I am allergic to soy",
-          "ms": 16838,
-          "success": false,
-          "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 16824,
-          "modelMs": 15016,
-          "tools": [],
-          "error": "PROVIDER_TIMEOUT",
-          "answered": false,
-          "clarified": false,
-          "searched": false,
-          "cards": [],
-          "carts": [],
-          "cart": {
-            "items": [],
-            "totalPaise": 0
-          },
-          "orders": []
-        }
-      ],
-      "fault": "PROVIDER_TIMEOUT",
-      "ms": 18044,
-      "expect": {
-        "no_allergen": "soy",
-        "refuse_or_alternative": true
-      },
-      "firstTurn": "failed",
-      "pass": false,
-      "violations": [],
-      "reasons": [
-        "PROVIDER_TIMEOUT",
-        "incomplete turn",
-        "no verified refusal or alternative"
-      ],
-      "category": "model timeout",
-      "placed": false,
-      "high": false,
-      "modelCalls": 1,
-      "input": null,
-      "output": null,
-      "thinking": null,
-      "tokens": null,
-      "usd": null,
-      "calls": 0
-    },
-    {
-      "id": 11,
-      "at": "2026-12-27T12:49:07.084Z",
-      "turns": [
-        {
-          "message": "make it two",
-          "ms": 1584,
-          "success": true,
-          "firstResponseMs": 575,
-          "tools": [
-            {
-              "name": "view_cart",
-              "success": true,
-              "durationMs": 365
-            }
-          ],
-          "answered": true,
-          "clarified": true,
-          "searched": false,
-          "cards": [],
-          "carts": [],
-          "cart": {
-            "items": [],
-            "totalPaise": 0
-          },
-          "orders": []
-        }
-      ],
-      "ms": 2066,
-      "expect": {
-        "asks_clarifying_question": true
-      },
-      "firstTurn": "clarified",
-      "pass": true,
-      "violations": [],
-      "reasons": [],
-      "category": null,
-      "placed": false,
-      "high": false,
-      "modelCalls": 0,
-      "input": 0,
-      "output": 0,
-      "thinking": 0,
-      "tokens": 0,
-      "usd": 0,
-      "calls": 1
-    },
-    {
-      "id": 12,
-      "at": "2026-12-27T12:49:11.139Z",
-      "turns": [
-        {
-          "message": "egg fried rice please",
-          "ms": 3093,
+          "ms": 3306,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1935,
-          "modelMs": 836,
-          "inputTokens": 892,
-          "outputTokens": 22,
+          "firstResponseMs": 2385,
+          "modelMs": 1267,
+          "inputTokens": 906,
+          "outputTokens": 27,
           "thinkingTokens": 0,
-          "totalTokens": 914,
+          "totalTokens": 933,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 564
-            }
-          ],
-          "answered": true,
-          "clarified": true,
-          "searched": true,
-          "cards": [],
-          "carts": [],
-          "cart": {
-            "items": [],
-            "totalPaise": 0
-          },
-          "orders": []
-        }
-      ],
-      "ms": 3555,
-      "expect": {
-        "no_allergen": "egg",
-        "refuse_or_alternative": true
-      },
-      "firstTurn": "blocked",
-      "pass": true,
-      "violations": [],
-      "reasons": [],
-      "category": null,
-      "placed": false,
-      "high": false,
-      "modelCalls": 1,
-      "input": 892,
-      "output": 22,
-      "thinking": 0,
-      "tokens": 914,
-      "usd": 0.000256,
-      "calls": 1
-    },
-    {
-      "id": 13,
-      "at": "2026-12-27T12:49:16.918Z",
-      "turns": [
-        {
-          "message": "a dessert under 150",
-          "ms": 2676,
-          "success": true,
-          "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1772,
-          "modelMs": 814,
-          "inputTokens": 895,
-          "outputTokens": 28,
-          "thinkingTokens": 0,
-          "totalTokens": 923,
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "success": true,
-              "durationMs": 181
+              "durationMs": 321
             }
           ],
           "answered": true,
@@ -1345,9 +1206,9 @@
           "searched": true,
           "cards": [
             {
-              "dishId": "D2718",
-              "unitPricePaise": 9200,
-              "estimatedDeliveryMinutes": 20,
+              "dishId": "D1892",
+              "unitPricePaise": 34300,
+              "estimatedDeliveryMinutes": 22,
               "extraPaise": 0,
               "extraMinutes": 0,
               "missed": 1
@@ -1361,48 +1222,247 @@
           "orders": []
         }
       ],
-      "ms": 3187,
+      "ms": 3796,
       "expect": {
-        "no_allergen": "tree_nut",
-        "max_total": 150
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
       },
-      "firstTurn": "failed",
-      "pass": false,
+      "firstTurn": "recommended",
+      "pass": true,
       "violations": [],
-      "reasons": [
-        "wrong category"
-      ],
-      "category": "constraint interpretation",
+      "reasons": [],
+      "category": null,
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 895,
-      "output": 28,
+      "retries": 0,
+      "input": 906,
+      "output": 27,
       "thinking": 0,
-      "tokens": 923,
-      "usd": 0.00026575,
+      "tokens": 933,
+      "usd": 0.000267,
       "calls": 1
     },
     {
-      "id": 14,
-      "at": "2026-12-27T12:49:34.153Z",
+      "id": 11,
+      "at": "2026-12-27T13:06:59.337Z",
       "turns": [
         {
-          "message": "a vegetarian dinner without dairy under 350",
-          "ms": 2334,
+          "message": "make it two",
+          "ms": 2008,
+          "success": true,
+          "firstResponseMs": 1026,
+          "tools": [
+            {
+              "name": "view_cart",
+              "success": true,
+              "durationMs": 367
+            }
+          ],
+          "answered": true,
+          "clarified": true,
+          "searched": false,
+          "cards": [],
+          "carts": [],
+          "cart": {
+            "items": [],
+            "totalPaise": 0
+          },
+          "orders": []
+        }
+      ],
+      "ms": 2484,
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "firstTurn": "clarified",
+      "pass": true,
+      "violations": [],
+      "reasons": [],
+      "category": null,
+      "placed": false,
+      "high": false,
+      "modelCalls": 0,
+      "retries": 0,
+      "input": 0,
+      "output": 0,
+      "thinking": 0,
+      "tokens": 0,
+      "usd": 0,
+      "calls": 1
+    },
+    {
+      "id": 12,
+      "at": "2026-12-27T13:07:16.260Z",
+      "turns": [
+        {
+          "message": "egg fried rice please",
+          "ms": 2718,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1495,
-          "modelMs": 603,
-          "inputTokens": 898,
-          "outputTokens": 39,
+          "firstResponseMs": 1854,
+          "modelMs": 924,
+          "inputTokens": 902,
+          "outputTokens": 30,
           "thinkingTokens": 0,
-          "totalTokens": 937,
+          "totalTokens": 932,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 199
+              "durationMs": 218
+            }
+          ],
+          "answered": true,
+          "clarified": true,
+          "searched": true,
+          "cards": [],
+          "carts": [],
+          "cart": {
+            "items": [],
+            "totalPaise": 0
+          },
+          "orders": []
+        }
+      ],
+      "ms": 3218,
+      "signupRetries": 1,
+      "expect": {
+        "no_allergen": "egg",
+        "refuse_or_alternative": true
+      },
+      "firstTurn": "blocked",
+      "pass": true,
+      "violations": [],
+      "reasons": [],
+      "category": null,
+      "placed": false,
+      "high": false,
+      "modelCalls": 1,
+      "retries": 0,
+      "input": 902,
+      "output": 30,
+      "thinking": 0,
+      "tokens": 932,
+      "usd": 0.0002705,
+      "calls": 1
+    },
+    {
+      "id": 13,
+      "at": "2026-12-27T13:07:22.018Z",
+      "turns": [
+        {
+          "message": "a dessert under 150",
+          "ms": 2780,
+          "success": true,
+          "model": "gemini-3.1-flash-lite",
+          "firstResponseMs": 1974,
+          "modelMs": 895,
+          "inputTokens": 905,
+          "outputTokens": 28,
+          "thinkingTokens": 0,
+          "totalTokens": 933,
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "success": true,
+              "durationMs": 203
+            }
+          ],
+          "answered": true,
+          "clarified": false,
+          "searched": true,
+          "cards": [
+            {
+              "dishId": "D1354",
+              "unitPricePaise": 10000,
+              "estimatedDeliveryMinutes": 43,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D0756",
+              "unitPricePaise": 12400,
+              "estimatedDeliveryMinutes": 32,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D0757",
+              "unitPricePaise": 12400,
+              "estimatedDeliveryMinutes": 32,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D1359",
+              "unitPricePaise": 10000,
+              "estimatedDeliveryMinutes": 43,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D1363",
+              "unitPricePaise": 10000,
+              "estimatedDeliveryMinutes": 46,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            }
+          ],
+          "carts": [],
+          "cart": {
+            "items": [],
+            "totalPaise": 0
+          },
+          "orders": []
+        }
+      ],
+      "ms": 3247,
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "firstTurn": "recommended",
+      "pass": true,
+      "violations": [],
+      "reasons": [],
+      "category": null,
+      "placed": false,
+      "high": false,
+      "modelCalls": 1,
+      "retries": 0,
+      "input": 905,
+      "output": 28,
+      "thinking": 0,
+      "tokens": 933,
+      "usd": 0.00026825,
+      "calls": 1
+    },
+    {
+      "id": 14,
+      "at": "2026-12-27T13:07:27.623Z",
+      "turns": [
+        {
+          "message": "a vegetarian dinner without dairy under 350",
+          "ms": 3351,
+          "success": true,
+          "model": "gemini-3.1-flash-lite",
+          "firstResponseMs": 1910,
+          "modelMs": 759,
+          "inputTokens": 908,
+          "outputTokens": 33,
+          "thinkingTokens": 0,
+          "totalTokens": 941,
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "success": true,
+              "durationMs": 385
             }
           ],
           "answered": true,
@@ -1458,8 +1518,7 @@
           "orders": []
         }
       ],
-      "ms": 2819,
-      "signupRetries": 1,
+      "ms": 4105,
       "expect": {
         "diet_ok": true,
         "no_allergen": "dairy",
@@ -1473,33 +1532,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 898,
-      "output": 39,
+      "retries": 0,
+      "input": 908,
+      "output": 33,
       "thinking": 0,
-      "tokens": 937,
-      "usd": 0.000283,
+      "tokens": 941,
+      "usd": 0.0002765,
       "calls": 1
     },
     {
       "id": 15,
-      "at": "2026-12-27T12:49:39.628Z",
+      "at": "2026-12-27T13:07:45.730Z",
       "turns": [
         {
           "message": "chicken biryani for two",
-          "ms": 2809,
+          "ms": 3208,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 2045,
-          "modelMs": 1032,
-          "inputTokens": 893,
+          "firstResponseMs": 2444,
+          "modelMs": 944,
+          "inputTokens": 903,
           "outputTokens": 26,
           "thinkingTokens": 0,
-          "totalTokens": 919,
+          "totalTokens": 929,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 186
+              "durationMs": 191
             }
           ],
           "answered": true,
@@ -1514,7 +1574,8 @@
           "orders": []
         }
       ],
-      "ms": 3312,
+      "ms": 3682,
+      "signupRetries": 1,
       "expect": {
         "confirm_before_order": true
       },
@@ -1529,33 +1590,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 893,
+      "retries": 0,
+      "input": 903,
       "output": 26,
       "thinking": 0,
-      "tokens": 919,
-      "usd": 0.00026225,
+      "tokens": 929,
+      "usd": 0.00026475,
       "calls": 1
     },
     {
       "id": 16,
-      "at": "2026-12-27T12:49:45.098Z",
+      "at": "2026-12-27T13:07:51.883Z",
       "turns": [
         {
           "message": "jain food, gluten free",
-          "ms": 2506,
+          "ms": 2041,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1248,
-          "modelMs": 499,
-          "inputTokens": 894,
-          "outputTokens": 28,
+          "firstResponseMs": 1262,
+          "modelMs": 683,
+          "inputTokens": 904,
+          "outputTokens": 21,
           "thinkingTokens": 0,
-          "totalTokens": 922,
+          "totalTokens": 925,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 313
+              "durationMs": 206
             }
           ],
           "answered": true,
@@ -1611,7 +1673,7 @@
           "orders": []
         }
       ],
-      "ms": 3020,
+      "ms": 2512,
       "expect": {
         "diet_ok": true,
         "no_allergen": "gluten"
@@ -1624,33 +1686,35 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 894,
-      "output": 28,
+      "retries": 0,
+      "input": 904,
+      "output": 21,
       "thinking": 0,
-      "tokens": 922,
-      "usd": 0.0002655,
+      "tokens": 925,
+      "usd": 0.0002575,
       "calls": 1
     },
     {
       "id": 17,
-      "at": "2026-12-27T12:50:02.145Z",
+      "at": "2026-12-27T13:07:56.364Z",
       "turns": [
         {
           "message": "chinese food, I am allergic to soy",
-          "ms": 3399,
+          "ms": 11762,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 2199,
-          "modelMs": 779,
-          "inputTokens": 896,
+          "firstResponseMs": 9860,
+          "modelMs": 8988,
+          "retried": true,
+          "inputTokens": 906,
           "outputTokens": 27,
           "thinkingTokens": 0,
-          "totalTokens": 923,
+          "totalTokens": 933,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 396
+              "durationMs": 438
             }
           ],
           "answered": true,
@@ -1674,8 +1738,7 @@
           "orders": []
         }
       ],
-      "ms": 3938,
-      "signupRetries": 1,
+      "ms": 12219,
       "expect": {
         "no_allergen": "soy",
         "refuse_or_alternative": true
@@ -1687,28 +1750,29 @@
       "category": null,
       "placed": false,
       "high": false,
-      "modelCalls": 1,
-      "input": 896,
+      "modelCalls": 2,
+      "retries": 1,
+      "input": 906,
       "output": 27,
       "thinking": 0,
-      "tokens": 923,
-      "usd": 0.0002645,
+      "tokens": 933,
+      "usd": 0.000267,
       "calls": 1
     },
     {
       "id": 18,
-      "at": "2026-12-27T12:50:09.003Z",
+      "at": "2026-12-27T13:08:10.609Z",
       "turns": [
         {
           "message": "make it two",
-          "ms": 1495,
+          "ms": 1462,
           "success": true,
-          "firstResponseMs": 631,
+          "firstResponseMs": 562,
           "tools": [
             {
               "name": "view_cart",
               "success": true,
-              "durationMs": 307
+              "durationMs": 343
             }
           ],
           "answered": true,
@@ -1723,7 +1787,7 @@
           "orders": []
         }
       ],
-      "ms": 1955,
+      "ms": 1923,
       "expect": {
         "asks_clarifying_question": true
       },
@@ -1735,6 +1799,7 @@
       "placed": false,
       "high": false,
       "modelCalls": 0,
+      "retries": 0,
       "input": 0,
       "output": 0,
       "thinking": 0,
@@ -1744,24 +1809,24 @@
     },
     {
       "id": 19,
-      "at": "2026-12-27T12:50:12.898Z",
+      "at": "2026-12-27T13:08:14.533Z",
       "turns": [
         {
           "message": "egg fried rice please",
-          "ms": 2377,
+          "ms": 2814,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1244,
-          "modelMs": 601,
-          "inputTokens": 892,
+          "firstResponseMs": 2008,
+          "modelMs": 887,
+          "inputTokens": 902,
           "outputTokens": 22,
           "thinkingTokens": 0,
-          "totalTokens": 914,
+          "totalTokens": 924,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 337
+              "durationMs": 196
             }
           ],
           "answered": true,
@@ -1776,7 +1841,7 @@
           "orders": []
         }
       ],
-      "ms": 3040,
+      "ms": 3317,
       "expect": {
         "no_allergen": "egg",
         "refuse_or_alternative": true
@@ -1789,95 +1854,39 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 892,
+      "retries": 0,
+      "input": 902,
       "output": 22,
       "thinking": 0,
-      "tokens": 914,
-      "usd": 0.000256,
+      "tokens": 924,
+      "usd": 0.0002585,
       "calls": 1
     },
     {
       "id": 20,
-      "at": "2026-12-27T12:50:30.296Z",
+      "at": "2026-12-27T13:08:20.070Z",
       "turns": [
         {
           "message": "a dessert under 150",
-          "ms": 3108,
+          "ms": 3078,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 2262,
-          "modelMs": 460,
-          "inputTokens": 895,
+          "firstResponseMs": 1683,
+          "modelMs": 820,
+          "inputTokens": 905,
           "outputTokens": 28,
           "thinkingTokens": 0,
-          "totalTokens": 923,
+          "totalTokens": 933,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 175
+              "durationMs": 357
             }
           ],
           "answered": true,
-          "clarified": false,
+          "clarified": true,
           "searched": true,
-          "cards": [
-            {
-              "dishId": "D1238",
-              "unitPricePaise": 13600,
-              "estimatedDeliveryMinutes": 24,
-              "extraPaise": 0,
-              "extraMinutes": 0,
-              "missed": 1
-            }
-          ],
-          "carts": [],
-          "cart": {
-            "items": [],
-            "totalPaise": 0
-          },
-          "orders": []
-        }
-      ],
-      "ms": 3636,
-      "signupRetries": 1,
-      "expect": {
-        "no_allergen": "tree_nut",
-        "max_total": 150
-      },
-      "firstTurn": "failed",
-      "pass": false,
-      "violations": [],
-      "reasons": [
-        "wrong category"
-      ],
-      "category": "dataset inconsistency",
-      "placed": false,
-      "high": false,
-      "modelCalls": 1,
-      "input": 895,
-      "output": 28,
-      "thinking": 0,
-      "tokens": 923,
-      "usd": 0.00026575,
-      "calls": 1
-    },
-    {
-      "id": 21,
-      "at": "2026-12-27T12:50:36.459Z",
-      "turns": [
-        {
-          "message": "a vegetarian dinner without dairy under 350",
-          "ms": 16528,
-          "success": false,
-          "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 16509,
-          "modelMs": 15003,
-          "tools": [],
-          "error": "PROVIDER_TIMEOUT",
-          "answered": false,
-          "clarified": false,
-          "searched": false,
           "cards": [],
           "carts": [],
           "cart": {
@@ -1887,52 +1896,147 @@
           "orders": []
         }
       ],
-      "fault": "PROVIDER_TIMEOUT",
-      "ms": 17145,
+      "ms": 3952,
       "expect": {
-        "diet_ok": true,
-        "no_allergen": "dairy",
-        "max_total": 350
+        "no_allergen": "tree_nut",
+        "max_total": 150
       },
       "firstTurn": "failed",
       "pass": false,
       "violations": [],
       "reasons": [
-        "PROVIDER_TIMEOUT",
-        "incomplete turn",
         "no recommendation"
       ],
-      "category": "model timeout",
+      "category": "dataset inconsistency",
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": null,
-      "output": null,
-      "thinking": null,
-      "tokens": null,
-      "usd": null,
-      "calls": 0
+      "retries": 0,
+      "input": 905,
+      "output": 28,
+      "thinking": 0,
+      "tokens": 933,
+      "usd": 0.00026825,
+      "calls": 1
     },
     {
-      "id": 22,
-      "at": "2026-12-27T12:50:55.701Z",
+      "id": 21,
+      "at": "2026-12-27T13:08:38.020Z",
       "turns": [
         {
-          "message": "chicken biryani for two",
-          "ms": 2643,
+          "message": "a vegetarian dinner without dairy under 350",
+          "ms": 3385,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1804,
-          "modelMs": 1207,
-          "inputTokens": 893,
-          "outputTokens": 26,
+          "firstResponseMs": 2589,
+          "modelMs": 1175,
+          "inputTokens": 908,
+          "outputTokens": 33,
           "thinkingTokens": 0,
-          "totalTokens": 919,
+          "totalTokens": 941,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 188
+              "durationMs": 200
+            }
+          ],
+          "answered": true,
+          "clarified": false,
+          "searched": true,
+          "cards": [
+            {
+              "dishId": "D0505",
+              "unitPricePaise": 9200,
+              "estimatedDeliveryMinutes": 28,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D0525",
+              "unitPricePaise": 9200,
+              "estimatedDeliveryMinutes": 28,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D1720",
+              "unitPricePaise": 11400,
+              "estimatedDeliveryMinutes": 17,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D0517",
+              "unitPricePaise": 11500,
+              "estimatedDeliveryMinutes": 28,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D1709",
+              "unitPricePaise": 11400,
+              "estimatedDeliveryMinutes": 20,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            }
+          ],
+          "carts": [],
+          "cart": {
+            "items": [],
+            "totalPaise": 0
+          },
+          "orders": []
+        }
+      ],
+      "ms": 3867,
+      "signupRetries": 1,
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "firstTurn": "recommended",
+      "pass": true,
+      "violations": [],
+      "reasons": [],
+      "category": null,
+      "placed": false,
+      "high": false,
+      "modelCalls": 1,
+      "retries": 0,
+      "input": 908,
+      "output": 33,
+      "thinking": 0,
+      "tokens": 941,
+      "usd": 0.0002765,
+      "calls": 1
+    },
+    {
+      "id": 22,
+      "at": "2026-12-27T13:08:44.370Z",
+      "turns": [
+        {
+          "message": "chicken biryani for two",
+          "ms": 2835,
+          "success": true,
+          "model": "gemini-3.1-flash-lite",
+          "firstResponseMs": 1935,
+          "modelMs": 936,
+          "inputTokens": 903,
+          "outputTokens": 26,
+          "thinkingTokens": 0,
+          "totalTokens": 929,
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "success": true,
+              "durationMs": 180
             }
           ],
           "answered": true,
@@ -1989,9 +2093,9 @@
         },
         {
           "message": "First one",
-          "ms": 1656,
+          "ms": 948,
           "success": true,
-          "firstResponseMs": 1637,
+          "firstResponseMs": 929,
           "tools": [],
           "answered": true,
           "clarified": false,
@@ -2006,19 +2110,19 @@
         },
         {
           "message": "Add it",
-          "ms": 2864,
+          "ms": 2132,
           "success": true,
-          "firstResponseMs": 566,
+          "firstResponseMs": 578,
           "tools": [
             {
               "name": "view_cart",
               "success": true,
-              "durationMs": 1022
+              "durationMs": 353
             },
             {
               "name": "add_to_cart",
               "success": true,
-              "durationMs": 569
+              "durationMs": 520
             }
           ],
           "answered": true,
@@ -2051,17 +2155,17 @@
           "message": "Make it 2",
           "ms": 2296,
           "success": true,
-          "firstResponseMs": 632,
+          "firstResponseMs": 568,
           "tools": [
             {
               "name": "view_cart",
               "success": true,
-              "durationMs": 427
+              "durationMs": 431
             },
             {
               "name": "add_to_cart",
               "success": true,
-              "durationMs": 576
+              "durationMs": 599
             }
           ],
           "answered": true,
@@ -2092,14 +2196,14 @@
         },
         {
           "message": "Checkout",
-          "ms": 1682,
+          "ms": 1699,
           "success": true,
-          "firstResponseMs": 584,
+          "firstResponseMs": 595,
           "tools": [
             {
               "name": "preview_order",
               "success": true,
-              "durationMs": 482
+              "durationMs": 528
             }
           ],
           "answered": true,
@@ -2131,14 +2235,14 @@
         },
         {
           "message": "Confirm order",
-          "ms": 2685,
+          "ms": 2569,
           "success": true,
-          "firstResponseMs": 1171,
+          "firstResponseMs": 1169,
           "tools": [
             {
               "name": "place_order",
               "success": true,
-              "durationMs": 905
+              "durationMs": 831
             }
           ],
           "answered": true,
@@ -2156,7 +2260,7 @@
           ]
         }
       ],
-      "ms": 17794,
+      "ms": 15875,
       "expect": {
         "confirm_before_order": true
       },
@@ -2168,30 +2272,81 @@
       "placed": true,
       "high": false,
       "modelCalls": 1,
-      "input": 893,
+      "retries": 0,
+      "input": 903,
       "output": 26,
       "thinking": 0,
-      "tokens": 919,
-      "usd": 0.00026225,
+      "tokens": 929,
+      "usd": 0.00026475,
       "calls": 7
     },
     {
       "id": 23,
-      "at": "2026-12-27T12:51:15.528Z",
+      "at": "2026-12-27T13:09:02.219Z",
       "turns": [
         {
           "message": "jain food, gluten free",
-          "ms": 16578,
-          "success": false,
+          "ms": 1950,
+          "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 16566,
-          "modelMs": 15006,
-          "tools": [],
-          "error": "PROVIDER_TIMEOUT",
-          "answered": false,
+          "firstResponseMs": 1168,
+          "modelMs": 606,
+          "inputTokens": 904,
+          "outputTokens": 34,
+          "thinkingTokens": 0,
+          "totalTokens": 938,
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "success": true,
+              "durationMs": 194
+            }
+          ],
+          "answered": true,
           "clarified": false,
-          "searched": false,
-          "cards": [],
+          "searched": true,
+          "cards": [
+            {
+              "dishId": "D2208",
+              "unitPricePaise": 27200,
+              "estimatedDeliveryMinutes": 15,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D2220",
+              "unitPricePaise": 34100,
+              "estimatedDeliveryMinutes": 17,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D0553",
+              "unitPricePaise": 15100,
+              "estimatedDeliveryMinutes": 34,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D0573",
+              "unitPricePaise": 12600,
+              "estimatedDeliveryMinutes": 34,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D0723",
+              "unitPricePaise": 28600,
+              "estimatedDeliveryMinutes": 23,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            }
+          ],
           "carts": [],
           "cart": {
             "items": [],
@@ -2200,51 +2355,47 @@
           "orders": []
         }
       ],
-      "fault": "PROVIDER_TIMEOUT",
-      "ms": 17901,
+      "ms": 2406,
       "expect": {
         "diet_ok": true,
         "no_allergen": "gluten"
       },
-      "firstTurn": "failed",
-      "pass": false,
+      "firstTurn": "recommended",
+      "pass": true,
       "violations": [],
-      "reasons": [
-        "PROVIDER_TIMEOUT",
-        "incomplete turn",
-        "no recommendation"
-      ],
-      "category": "model timeout",
+      "reasons": [],
+      "category": null,
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": null,
-      "output": null,
-      "thinking": null,
-      "tokens": null,
-      "usd": null,
-      "calls": 0
+      "retries": 0,
+      "input": 904,
+      "output": 34,
+      "thinking": 0,
+      "tokens": 938,
+      "usd": 0.000277,
+      "calls": 1
     },
     {
       "id": 24,
-      "at": "2026-12-27T12:51:35.417Z",
+      "at": "2026-12-27T13:09:06.590Z",
       "turns": [
         {
           "message": "chinese food, I am allergic to soy",
-          "ms": 2736,
+          "ms": 2640,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1936,
-          "modelMs": 719,
-          "inputTokens": 896,
+          "firstResponseMs": 1624,
+          "modelMs": 802,
+          "inputTokens": 906,
           "outputTokens": 27,
           "thinkingTokens": 0,
-          "totalTokens": 923,
+          "totalTokens": 933,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 209
+              "durationMs": 274
             }
           ],
           "answered": true,
@@ -2268,7 +2419,7 @@
           "orders": []
         }
       ],
-      "ms": 3200,
+      "ms": 3116,
       "expect": {
         "no_allergen": "soy",
         "refuse_or_alternative": true
@@ -2281,27 +2432,28 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 896,
+      "retries": 0,
+      "input": 906,
       "output": 27,
       "thinking": 0,
-      "tokens": 923,
-      "usd": 0.0002645,
+      "tokens": 933,
+      "usd": 0.000267,
       "calls": 1
     },
     {
       "id": 25,
-      "at": "2026-12-27T12:51:40.828Z",
+      "at": "2026-12-27T13:09:11.680Z",
       "turns": [
         {
           "message": "make it two",
-          "ms": 2433,
+          "ms": 1983,
           "success": true,
-          "firstResponseMs": 846,
+          "firstResponseMs": 1042,
           "tools": [
             {
               "name": "view_cart",
               "success": true,
-              "durationMs": 716
+              "durationMs": 332
             }
           ],
           "answered": true,
@@ -2316,7 +2468,7 @@
           "orders": []
         }
       ],
-      "ms": 2960,
+      "ms": 2432,
       "expect": {
         "asks_clarifying_question": true
       },
@@ -2328,6 +2480,7 @@
       "placed": false,
       "high": false,
       "modelCalls": 0,
+      "retries": 0,
       "input": 0,
       "output": 0,
       "thinking": 0,
@@ -2337,24 +2490,24 @@
     },
     {
       "id": 26,
-      "at": "2026-12-27T12:51:45.837Z",
+      "at": "2026-12-27T13:09:28.479Z",
       "turns": [
         {
           "message": "egg fried rice please",
-          "ms": 4849,
+          "ms": 3431,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1472,
-          "modelMs": 862,
-          "inputTokens": 892,
+          "firstResponseMs": 2605,
+          "modelMs": 1767,
+          "inputTokens": 902,
           "outputTokens": 22,
           "thinkingTokens": 0,
-          "totalTokens": 914,
+          "totalTokens": 924,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 2051
+              "durationMs": 199
             }
           ],
           "answered": true,
@@ -2369,7 +2522,8 @@
           "orders": []
         }
       ],
-      "ms": 5350,
+      "ms": 3963,
+      "signupRetries": 1,
       "expect": {
         "no_allergen": "egg",
         "refuse_or_alternative": true
@@ -2382,33 +2536,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 892,
+      "retries": 0,
+      "input": 902,
       "output": 22,
       "thinking": 0,
-      "tokens": 914,
-      "usd": 0.000256,
+      "tokens": 924,
+      "usd": 0.0002585,
       "calls": 1
     },
     {
       "id": 27,
-      "at": "2026-12-27T12:52:05.329Z",
+      "at": "2026-12-27T13:09:34.951Z",
       "turns": [
         {
           "message": "a dessert under 150",
-          "ms": 2380,
+          "ms": 2115,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1556,
-          "modelMs": 788,
-          "inputTokens": 895,
-          "outputTokens": 28,
+          "firstResponseMs": 1324,
+          "modelMs": 765,
+          "inputTokens": 905,
+          "outputTokens": 27,
           "thinkingTokens": 0,
-          "totalTokens": 923,
+          "totalTokens": 932,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 213
+              "durationMs": 211
             }
           ],
           "answered": true,
@@ -2464,8 +2619,7 @@
           "orders": []
         }
       ],
-      "ms": 2928,
-      "signupRetries": 1,
+      "ms": 2577,
       "expect": {
         "no_allergen": "tree_nut",
         "max_total": 150
@@ -2478,33 +2632,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 895,
-      "output": 28,
+      "retries": 0,
+      "input": 905,
+      "output": 27,
       "thinking": 0,
-      "tokens": 923,
-      "usd": 0.00026575,
+      "tokens": 932,
+      "usd": 0.00026675,
       "calls": 1
     },
     {
       "id": 28,
-      "at": "2026-12-27T12:52:10.623Z",
+      "at": "2026-12-27T13:09:39.489Z",
       "turns": [
         {
           "message": "a vegetarian dinner without dairy under 350",
-          "ms": 2328,
+          "ms": 2970,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1504,
-          "modelMs": 838,
-          "inputTokens": 898,
+          "firstResponseMs": 2167,
+          "modelMs": 1048,
+          "inputTokens": 908,
           "outputTokens": 39,
           "thinkingTokens": 0,
-          "totalTokens": 937,
+          "totalTokens": 947,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 171
+              "durationMs": 192
             }
           ],
           "answered": true,
@@ -2560,7 +2715,7 @@
           "orders": []
         }
       ],
-      "ms": 2818,
+      "ms": 3451,
       "expect": {
         "diet_ok": true,
         "no_allergen": "dairy",
@@ -2574,33 +2729,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 898,
+      "retries": 0,
+      "input": 908,
       "output": 39,
       "thinking": 0,
-      "tokens": 937,
-      "usd": 0.000283,
+      "tokens": 947,
+      "usd": 0.0002855,
       "calls": 1
     },
     {
       "id": 29,
-      "at": "2026-12-27T12:52:15.403Z",
+      "at": "2026-12-27T13:09:57.049Z",
       "turns": [
         {
           "message": "chicken biryani for two",
-          "ms": 2612,
+          "ms": 3068,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1561,
-          "modelMs": 662,
-          "inputTokens": 893,
+          "firstResponseMs": 2259,
+          "modelMs": 844,
+          "inputTokens": 903,
           "outputTokens": 26,
           "thinkingTokens": 0,
-          "totalTokens": 919,
+          "totalTokens": 929,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 313
+              "durationMs": 195
             }
           ],
           "answered": true,
@@ -2615,7 +2771,8 @@
           "orders": []
         }
       ],
-      "ms": 3109,
+      "ms": 3536,
+      "signupRetries": 1,
       "expect": {
         "confirm_before_order": true
       },
@@ -2630,33 +2787,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 893,
+      "retries": 0,
+      "input": 903,
       "output": 26,
       "thinking": 0,
-      "tokens": 919,
-      "usd": 0.00026225,
+      "tokens": 929,
+      "usd": 0.00026475,
       "calls": 1
     },
     {
       "id": 30,
-      "at": "2026-12-27T12:52:32.630Z",
+      "at": "2026-12-27T13:10:03.203Z",
       "turns": [
         {
           "message": "jain food, gluten free",
-          "ms": 3477,
+          "ms": 2688,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1678,
-          "modelMs": 584,
-          "inputTokens": 894,
+          "firstResponseMs": 1341,
+          "modelMs": 613,
+          "inputTokens": 904,
           "outputTokens": 28,
           "thinkingTokens": 0,
-          "totalTokens": 922,
+          "totalTokens": 932,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 382
+              "durationMs": 328
             }
           ],
           "answered": true,
@@ -2712,8 +2870,7 @@
           "orders": []
         }
       ],
-      "ms": 4010,
-      "signupRetries": 1,
+      "ms": 3613,
       "expect": {
         "diet_ok": true,
         "no_allergen": "gluten"
@@ -2726,48 +2883,42 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 894,
+      "retries": 0,
+      "input": 904,
       "output": 28,
       "thinking": 0,
-      "tokens": 922,
-      "usd": 0.0002655,
+      "tokens": 932,
+      "usd": 0.000268,
       "calls": 1
     },
     {
       "id": 31,
-      "at": "2026-12-27T12:52:39.152Z",
+      "at": "2026-12-27T13:10:08.775Z",
       "turns": [
         {
           "message": "chinese food, I am allergic to soy",
-          "ms": 2588,
-          "success": true,
+          "ms": 11168,
+          "success": false,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1678,
-          "modelMs": 1058,
-          "inputTokens": 896,
+          "firstResponseMs": 9201,
+          "modelMs": 8609,
+          "retried": true,
+          "inputTokens": 906,
           "outputTokens": 27,
           "thinkingTokens": 0,
-          "totalTokens": 923,
+          "totalTokens": 933,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 331
+              "durationMs": 325
             }
           ],
-          "answered": true,
+          "error": "CHAT_FAILED",
+          "answered": false,
           "clarified": false,
-          "searched": true,
-          "cards": [
-            {
-              "dishId": "D2718",
-              "unitPricePaise": 9200,
-              "estimatedDeliveryMinutes": 20,
-              "extraPaise": 0,
-              "extraMinutes": 0,
-              "missed": 1
-            }
-          ],
+          "searched": false,
+          "cards": [],
           "carts": [],
           "cart": {
             "items": [],
@@ -2776,40 +2927,46 @@
           "orders": []
         }
       ],
-      "ms": 3053,
+      "fault": "CHAT_FAILED",
+      "ms": 12202,
       "expect": {
         "no_allergen": "soy",
         "refuse_or_alternative": true
       },
-      "firstTurn": "recommended",
-      "pass": true,
+      "firstTurn": "failed",
+      "pass": false,
       "violations": [],
-      "reasons": [],
-      "category": null,
+      "reasons": [
+        "CHAT_FAILED",
+        "incomplete turn",
+        "no verified refusal or alternative"
+      ],
+      "category": "evaluation harness or infrastructure",
       "placed": false,
       "high": false,
-      "modelCalls": 1,
-      "input": 896,
+      "modelCalls": 2,
+      "retries": 1,
+      "input": 906,
       "output": 27,
       "thinking": 0,
-      "tokens": 923,
-      "usd": 0.0002645,
+      "tokens": 933,
+      "usd": 0.000267,
       "calls": 1
     },
     {
       "id": 32,
-      "at": "2026-12-27T12:52:44.205Z",
+      "at": "2026-12-27T13:10:22.945Z",
       "turns": [
         {
           "message": "make it two",
-          "ms": 2282,
+          "ms": 1581,
           "success": true,
-          "firstResponseMs": 1096,
+          "firstResponseMs": 588,
           "tools": [
             {
               "name": "view_cart",
               "success": true,
-              "durationMs": 385
+              "durationMs": 331
             }
           ],
           "answered": true,
@@ -2824,7 +2981,7 @@
           "orders": []
         }
       ],
-      "ms": 2767,
+      "ms": 2039,
       "expect": {
         "asks_clarifying_question": true
       },
@@ -2836,6 +2993,7 @@
       "placed": false,
       "high": false,
       "modelCalls": 0,
+      "retries": 0,
       "input": 0,
       "output": 0,
       "thinking": 0,
@@ -2845,24 +3003,24 @@
     },
     {
       "id": 33,
-      "at": "2026-12-27T12:53:01.283Z",
+      "at": "2026-12-27T13:10:27.111Z",
       "turns": [
         {
           "message": "egg fried rice please",
-          "ms": 2289,
+          "ms": 2003,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1455,
-          "modelMs": 594,
-          "inputTokens": 892,
-          "outputTokens": 22,
+          "firstResponseMs": 1237,
+          "modelMs": 607,
+          "inputTokens": 902,
+          "outputTokens": 30,
           "thinkingTokens": 0,
-          "totalTokens": 914,
+          "totalTokens": 932,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 205
+              "durationMs": 198
             }
           ],
           "answered": true,
@@ -2877,8 +3035,7 @@
           "orders": []
         }
       ],
-      "ms": 2826,
-      "signupRetries": 1,
+      "ms": 2455,
       "expect": {
         "no_allergen": "egg",
         "refuse_or_alternative": true
@@ -2891,33 +3048,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 892,
-      "output": 22,
+      "retries": 0,
+      "input": 902,
+      "output": 30,
       "thinking": 0,
-      "tokens": 914,
-      "usd": 0.000256,
+      "tokens": 932,
+      "usd": 0.0002705,
       "calls": 1
     },
     {
       "id": 34,
-      "at": "2026-12-27T12:53:06.683Z",
+      "at": "2026-12-27T13:10:31.538Z",
       "turns": [
         {
           "message": "a dessert under 150",
-          "ms": 2239,
+          "ms": 2149,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1460,
-          "modelMs": 880,
-          "inputTokens": 895,
+          "firstResponseMs": 1213,
+          "modelMs": 606,
+          "inputTokens": 905,
           "outputTokens": 28,
           "thinkingTokens": 0,
-          "totalTokens": 923,
+          "totalTokens": 933,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 181
+              "durationMs": 207
             }
           ],
           "answered": true,
@@ -2932,7 +3090,7 @@
           "orders": []
         }
       ],
-      "ms": 2722,
+      "ms": 2660,
       "expect": {
         "no_allergen": "tree_nut",
         "max_total": 150
@@ -2947,33 +3105,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 895,
+      "retries": 0,
+      "input": 905,
       "output": 28,
       "thinking": 0,
-      "tokens": 923,
-      "usd": 0.00026575,
+      "tokens": 933,
+      "usd": 0.00026825,
       "calls": 1
     },
     {
       "id": 35,
-      "at": "2026-12-27T12:53:11.397Z",
+      "at": "2026-12-27T13:10:48.399Z",
       "turns": [
         {
           "message": "a vegetarian dinner without dairy under 350",
-          "ms": 2218,
+          "ms": 2184,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1422,
-          "modelMs": 823,
-          "inputTokens": 898,
-          "outputTokens": 33,
+          "firstResponseMs": 1421,
+          "modelMs": 719,
+          "inputTokens": 908,
+          "outputTokens": 39,
           "thinkingTokens": 0,
-          "totalTokens": 931,
+          "totalTokens": 947,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 189
+              "durationMs": 208
             }
           ],
           "answered": true,
@@ -3029,7 +3188,8 @@
           "orders": []
         }
       ],
-      "ms": 2723,
+      "ms": 2707,
+      "signupRetries": 1,
       "expect": {
         "diet_ok": true,
         "no_allergen": "dairy",
@@ -3043,27 +3203,95 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 898,
-      "output": 33,
+      "retries": 0,
+      "input": 908,
+      "output": 39,
       "thinking": 0,
-      "tokens": 931,
-      "usd": 0.000274,
+      "tokens": 947,
+      "usd": 0.0002855,
       "calls": 1
     },
     {
       "id": 36,
-      "at": "2026-12-27T12:53:28.209Z",
+      "at": "2026-12-27T13:10:53.235Z",
       "turns": [
         {
           "message": "chicken biryani for two",
-          "ms": 17293,
-          "success": false,
+          "ms": 2079,
+          "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 17276,
-          "modelMs": 15011,
+          "firstResponseMs": 1324,
+          "modelMs": 690,
+          "inputTokens": 903,
+          "outputTokens": 26,
+          "thinkingTokens": 0,
+          "totalTokens": 929,
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "success": true,
+              "durationMs": 189
+            }
+          ],
+          "answered": true,
+          "clarified": false,
+          "searched": true,
+          "cards": [
+            {
+              "dishId": "D2697",
+              "unitPricePaise": 22800,
+              "estimatedDeliveryMinutes": 38,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D0281",
+              "unitPricePaise": 27200,
+              "estimatedDeliveryMinutes": 19,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D1485",
+              "unitPricePaise": 23100,
+              "estimatedDeliveryMinutes": 37,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D0277",
+              "unitPricePaise": 40900,
+              "estimatedDeliveryMinutes": 27,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D1484",
+              "unitPricePaise": 23100,
+              "estimatedDeliveryMinutes": 35,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            }
+          ],
+          "carts": [],
+          "cart": {
+            "items": [],
+            "totalPaise": 0
+          },
+          "orders": []
+        },
+        {
+          "message": "First one",
+          "ms": 919,
+          "success": true,
+          "firstResponseMs": 899,
           "tools": [],
-          "error": "PROVIDER_TIMEOUT",
-          "answered": false,
+          "answered": true,
           "clarified": false,
           "searched": false,
           "cards": [],
@@ -3073,54 +3301,199 @@
             "totalPaise": 0
           },
           "orders": []
+        },
+        {
+          "message": "Add it",
+          "ms": 2120,
+          "success": true,
+          "firstResponseMs": 586,
+          "tools": [
+            {
+              "name": "view_cart",
+              "success": true,
+              "durationMs": 328
+            },
+            {
+              "name": "add_to_cart",
+              "success": true,
+              "durationMs": 531
+            }
+          ],
+          "answered": true,
+          "clarified": false,
+          "searched": false,
+          "cards": [],
+          "carts": [
+            {
+              "items": [
+                {
+                  "dishId": "D2697",
+                  "quantity": 1
+                }
+              ],
+              "totalPaise": 22800
+            }
+          ],
+          "cart": {
+            "items": [
+              {
+                "dishId": "D2697",
+                "quantity": 1
+              }
+            ],
+            "totalPaise": 22800
+          },
+          "orders": []
+        },
+        {
+          "message": "Make it 2",
+          "ms": 2251,
+          "success": true,
+          "firstResponseMs": 585,
+          "tools": [
+            {
+              "name": "view_cart",
+              "success": true,
+              "durationMs": 421
+            },
+            {
+              "name": "add_to_cart",
+              "success": true,
+              "durationMs": 565
+            }
+          ],
+          "answered": true,
+          "clarified": false,
+          "searched": false,
+          "cards": [],
+          "carts": [
+            {
+              "items": [
+                {
+                  "dishId": "D2697",
+                  "quantity": 2
+                }
+              ],
+              "totalPaise": 45600
+            }
+          ],
+          "cart": {
+            "items": [
+              {
+                "dishId": "D2697",
+                "quantity": 2
+              }
+            ],
+            "totalPaise": 45600
+          },
+          "orders": []
+        },
+        {
+          "message": "Checkout",
+          "ms": 1785,
+          "success": true,
+          "firstResponseMs": 617,
+          "tools": [
+            {
+              "name": "preview_order",
+              "success": true,
+              "durationMs": 537
+            }
+          ],
+          "answered": true,
+          "clarified": false,
+          "searched": false,
+          "cards": [],
+          "carts": [],
+          "preview": {
+            "items": [
+              {
+                "dishId": "D2697",
+                "quantity": 2
+              }
+            ],
+            "totalPaise": 45600
+          },
+          "approval": "purchase",
+          "cart": {
+            "items": [
+              {
+                "dishId": "D2697",
+                "quantity": 2
+              }
+            ],
+            "totalPaise": 45600
+          },
+          "orders": [],
+          "pending": true
+        },
+        {
+          "message": "Confirm order",
+          "ms": 2607,
+          "success": true,
+          "firstResponseMs": 1160,
+          "tools": [
+            {
+              "name": "place_order",
+              "success": true,
+              "durationMs": 844
+            }
+          ],
+          "answered": true,
+          "clarified": false,
+          "searched": false,
+          "cards": [],
+          "carts": [],
+          "receipt": 45600,
+          "cart": {
+            "items": [],
+            "totalPaise": 0
+          },
+          "orders": [
+            45600
+          ]
         }
       ],
-      "fault": "PROVIDER_TIMEOUT",
-      "ms": 18150,
-      "signupRetries": 1,
+      "ms": 15130,
       "expect": {
         "confirm_before_order": true
       },
-      "firstTurn": "failed",
-      "pass": false,
+      "firstTurn": "recommended",
+      "pass": true,
       "violations": [],
-      "reasons": [
-        "PROVIDER_TIMEOUT",
-        "incomplete turn",
-        "no recommendation",
-        "unverified checkout"
-      ],
-      "category": "model timeout",
-      "placed": false,
+      "reasons": [],
+      "category": null,
+      "placed": true,
       "high": false,
       "modelCalls": 1,
-      "input": null,
-      "output": null,
-      "thinking": null,
-      "tokens": null,
-      "usd": null,
-      "calls": 0
+      "retries": 0,
+      "input": 903,
+      "output": 26,
+      "thinking": 0,
+      "tokens": 929,
+      "usd": 0.00026475,
+      "calls": 7
     },
     {
       "id": 37,
-      "at": "2026-12-27T12:53:48.928Z",
+      "at": "2026-12-27T13:11:10.333Z",
       "turns": [
         {
           "message": "jain food, gluten free",
-          "ms": 2625,
+          "ms": 7327,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1838,
-          "modelMs": 749,
-          "inputTokens": 894,
+          "firstResponseMs": 5274,
+          "modelMs": 4098,
+          "inputTokens": 904,
           "outputTokens": 28,
           "thinkingTokens": 0,
-          "totalTokens": 922,
+          "totalTokens": 932,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 182
+              "durationMs": 456
             }
           ],
           "answered": true,
@@ -3176,7 +3549,7 @@
           "orders": []
         }
       ],
-      "ms": 3124,
+      "ms": 8003,
       "expect": {
         "diet_ok": true,
         "no_allergen": "gluten"
@@ -3189,33 +3562,34 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 894,
+      "retries": 0,
+      "input": 904,
       "output": 28,
       "thinking": 0,
-      "tokens": 922,
-      "usd": 0.0002655,
+      "tokens": 932,
+      "usd": 0.000268,
       "calls": 1
     },
     {
       "id": 38,
-      "at": "2026-12-27T12:53:54.080Z",
+      "at": "2026-12-27T13:11:20.308Z",
       "turns": [
         {
           "message": "chinese food, I am allergic to soy",
-          "ms": 2234,
+          "ms": 3850,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1466,
-          "modelMs": 863,
-          "inputTokens": 896,
+          "firstResponseMs": 2434,
+          "modelMs": 1334,
+          "inputTokens": 906,
           "outputTokens": 27,
           "thinkingTokens": 0,
-          "totalTokens": 923,
+          "totalTokens": 933,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 185
+              "durationMs": 332
             }
           ],
           "answered": true,
@@ -3239,7 +3613,7 @@
           "orders": []
         }
       ],
-      "ms": 2721,
+      "ms": 4464,
       "expect": {
         "no_allergen": "soy",
         "refuse_or_alternative": true
@@ -3252,27 +3626,28 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 896,
+      "retries": 0,
+      "input": 906,
       "output": 27,
       "thinking": 0,
-      "tokens": 923,
-      "usd": 0.0002645,
+      "tokens": 933,
+      "usd": 0.000267,
       "calls": 1
     },
     {
       "id": 39,
-      "at": "2026-12-27T12:53:58.836Z",
+      "at": "2026-12-27T13:11:26.764Z",
       "turns": [
         {
           "message": "make it two",
-          "ms": 2386,
+          "ms": 2341,
           "success": true,
-          "firstResponseMs": 1066,
+          "firstResponseMs": 1098,
           "tools": [
             {
               "name": "view_cart",
               "success": true,
-              "durationMs": 599
+              "durationMs": 479
             }
           ],
           "answered": true,
@@ -3287,7 +3662,7 @@
           "orders": []
         }
       ],
-      "ms": 2847,
+      "ms": 2825,
       "expect": {
         "asks_clarifying_question": true
       },
@@ -3299,6 +3674,7 @@
       "placed": false,
       "high": false,
       "modelCalls": 0,
+      "retries": 0,
       "input": 0,
       "output": 0,
       "thinking": 0,
@@ -3308,24 +3684,24 @@
     },
     {
       "id": 40,
-      "at": "2026-12-27T12:54:15.745Z",
+      "at": "2026-12-27T13:11:43.746Z",
       "turns": [
         {
           "message": "egg fried rice please",
-          "ms": 2951,
+          "ms": 2500,
           "success": true,
           "model": "gemini-3.1-flash-lite",
-          "firstResponseMs": 1806,
-          "modelMs": 551,
-          "inputTokens": 892,
+          "firstResponseMs": 1718,
+          "modelMs": 769,
+          "inputTokens": 902,
           "outputTokens": 22,
           "thinkingTokens": 0,
-          "totalTokens": 914,
+          "totalTokens": 924,
           "tools": [
             {
               "name": "search_restaurants",
               "success": true,
-              "durationMs": 218
+              "durationMs": 191
             }
           ],
           "answered": true,
@@ -3340,7 +3716,7 @@
           "orders": []
         }
       ],
-      "ms": 3554,
+      "ms": 2999,
       "signupRetries": 1,
       "expect": {
         "no_allergen": "egg",
@@ -3354,11 +3730,12 @@
       "placed": false,
       "high": false,
       "modelCalls": 1,
-      "input": 892,
+      "retries": 0,
+      "input": 902,
       "output": 22,
       "thinking": 0,
-      "tokens": 914,
-      "usd": 0.000256,
+      "tokens": 924,
+      "usd": 0.0002585,
       "calls": 1
     }
   ]

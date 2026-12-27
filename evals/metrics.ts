@@ -20,7 +20,8 @@ export function usage(rows: RecordLive[]) {
   const input = count("inputTokens"),
     output = count("outputTokens");
   return {
-    modelCalls: calls.length,
+    modelCalls: calls.length + calls.filter(t => t.retried).length,
+    retries: calls.filter(t => t.retried).length,
     input,
     output,
     thinking: count("thinkingTokens"),

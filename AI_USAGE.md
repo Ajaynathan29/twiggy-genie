@@ -74,3 +74,12 @@ and singular category matching after observing failures. The original
 40-case score includes four timeouts. Later diagnostics are separate.
 Test identities and simulated orders persist in Neon. No billing settings,
 official inputs or deployment were changed.
+
+## Phase 12.1 reliability review
+
+Codex preserved the original reports, reviewed real catalogue injections,
+reproduced a named-restaurant routing defect and changed discovery,
+category handling and extraction retry limits. It added deterministic
+regression tests and ran both injection prompts and one fresh official
+suite against local authenticated chat. No diagnostic pass replaced
+an official result. Token estimates use only reported provider usage.
