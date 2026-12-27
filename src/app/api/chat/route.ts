@@ -41,10 +41,15 @@ export function POST(req: Request) {
         const elapsed = () => Math.round(performance.now() - start);
         let firstResponseMs: number | undefined;
         const encoder = new TextEncoder();
+        let sequence = 0;
         function send(event: string, data: unknown) {
           if (stop.signal.aborted || req.signal.aborted) return;
           if (event !== "conversation") firstResponseMs ??= elapsed();
-          controller.enqueue(encoder.encode("event: " + event + "\ndata: " + JSON.stringify(data) + "\n\n"));
+          controller.enqueue(
+            encoder.encode(
+              "event: " + event + "\ndata: " + JSON.stringify(data) + "\nid: " + ++sequence + "\n\n",
+            ),
+          );
         }
         send("conversation", { conversationId: job.id });
         const client = mcp(userId, origin, signal, metrics, send);

@@ -39,7 +39,17 @@ export function begin(userId: string, input: Chat) {
         userId,
         conversationId: row.id,
         clientId: input.clientMessageId,
-        message: input.message ?? (input.button?.approve ? "Approve " : "Reject ") + input.button?.kind,
+        message:
+          input.message ??
+          (input.control
+            ? input.control.action === "cancel"
+              ? "Cancel my order"
+              : input.control.action === "add"
+                ? "Add this dish"
+                : input.control.quantity
+                  ? "Set quantity to " + input.control.quantity
+                  : "Remove item"
+            : (input.button?.approve ? "Approve " : "Reject ") + input.button?.kind),
       })
       .onConflictDoNothing()
       .returning({ id: turns.id });
@@ -69,7 +79,11 @@ export async function history(userId: string, id?: string) {
   const db = getDb();
   if (!id)
     return db
-      .select({ id: conversations.id, updatedAt: conversations.updatedAt })
+      .select({
+        id: conversations.id,
+        updatedAt: conversations.updatedAt,
+        title: sql<string>`(select left(t.message, 72) from chat_turns t where t.conversation_id = conversations.id and t.user_id = conversations.user_id order by t.created_at limit 1)`,
+      })
       .from(conversations)
       .where(eq(conversations.userId, userId))
       .orderBy(desc(conversations.updatedAt))
@@ -77,6 +91,11 @@ export async function history(userId: string, id?: string) {
   const [row] = await db.select().from(conversations).where(owned(userId, id));
   if (!row) return null;
   const { pending, state, cards, orderId } = row.context as Context;
+  const preview = pending?.preview && {
+    ...pending.preview,
+    confirmationId: undefined,
+    nextAction: undefined,
+  };
   const recent = await db
     .select({
       clientMessageId: turns.clientId,
@@ -92,6 +111,7 @@ export async function history(userId: string, id?: string) {
     id,
     state,
     cards,
+    preview,
     orderId,
     busy: !!row.active,
     turns: recent.reverse(),

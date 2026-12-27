@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "test:frontend": "vitest run tests/frontend.test.ts",
+    "test:frontend:live": "tsx scripts/frontend-live.ts",
     "test:agent": "vitest run tests/agent.test.ts",
     "test:agent:live": "tsx scripts/agent-live.ts",
     "db:generate": "drizzle-kit generate",
@@ -31,6 +33,7 @@
     "better-auth": "^1.7.32",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.96.0",
     "mcp-handler": "^2.6.0",
     "next": "16.5.3",
     "react": "19.3.1",

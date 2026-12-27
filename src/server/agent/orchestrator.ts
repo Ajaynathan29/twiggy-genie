@@ -3,6 +3,7 @@ import { decide, lines, money, request, review } from "./approval";
 import type { Call, Emit } from "./mcp-client";
 import { interpret, type Metrics } from "./provider";
 import { usual } from "./memory";
+import { CommerceError } from "../commerce/errors";
 
 function quick(text: string): Intent | undefined {
   const t = text.toLowerCase().replace(/[.!]$/, "");
@@ -58,8 +59,17 @@ export async function run(
   const previous = ctx.state;
   const answer = await decide(input, ctx, userId, call, emit, signal);
   if (answer) return answer;
-  const message = input.message!;
-  const i = quick(message) ?? (await interpret(message, { ...ctx, state: previous }, signal, metrics));
+  const message = input.message ?? "";
+  const control = input.control;
+  const i: Intent =
+    control?.action === "add"
+      ? { action: "add", selection: (ctx.cards?.findIndex((c) => c.dishId === control.dishId) ?? -1) + 1 }
+      : control?.action === "cancel"
+        ? control
+        : control?.action === "edit"
+          ? { action: control.quantity ? "set_quantity" : "remove", quantity: control.quantity }
+          : (quick(message) ?? (await interpret(message, { ...ctx, state: previous }, signal, metrics)));
+  if (control?.action === "add" && !i.selection) throw new CommerceError("DISH_NOT_FOUND");
   signal.throwIfAborted();
   const { action, selection, quantity, cheaper, milder, sameRestaurant, language, orderId, ...patch } = i;
   ctx.language = language ?? ctx.language;
@@ -107,7 +117,8 @@ export async function run(
   if (action === "checkout") return review(ctx, emit, await call("preview_order", limits));
   if (action === "track" || action === "cancel") {
     const id = orderId ?? ctx.orderId;
-    if (!id || (orderId && !message.includes(orderId))) return ask("Which order ID should I check?");
+    if (!id || (!control && orderId && !message.includes(orderId)))
+      return ask("Which order ID should I check?");
     const tracked = await call("track_order", { orderId: id });
     ctx.orderId = id;
     ctx.state = "TRACKING";
@@ -207,6 +218,8 @@ export async function run(
 
   const cart = await call("view_cart", {});
   const { version, items } = cart;
+  if (control && "version" in control && version !== control.version)
+    throw new CommerceError("CART_VERSION_CONFLICT", 409);
   ctx.state = "CART_EDITING";
   if (action === "cart") {
     emit("cart", cart);
@@ -218,19 +231,22 @@ export async function run(
   }
   const swap = action === "add" || action === "replace" ? ctx.swap : undefined;
   const named = items.filter((l) => l.name.toLowerCase() === patch.search?.toLowerCase());
-  const target = swap
-    ? items.find((l) => l.itemId === swap.itemId && version === swap.version)
-    : selection && action !== "add" && action !== "replace"
-      ? items[selection - 1]
-      : patch.search && action !== "replace"
-        ? named.length === 1
-          ? named[0]
-          : undefined
-        : ctx.selected
-          ? items.find((l) => l.dishId === ctx.selected?.dishId)
-          : items.length === 1
-            ? items[0]
-            : undefined;
+  const target =
+    control?.action === "edit"
+      ? items.find((l) => l.itemId === control.itemId)
+      : swap
+        ? items.find((l) => l.itemId === swap.itemId && version === swap.version)
+        : selection && action !== "add" && action !== "replace"
+          ? items[selection - 1]
+          : patch.search && action !== "replace"
+            ? named.length === 1
+              ? named[0]
+              : undefined
+            : ctx.selected
+              ? items.find((l) => l.dishId === ctx.selected?.dishId)
+              : items.length === 1
+                ? items[0]
+                : undefined;
   if (action !== "add" || swap) {
     if (!items.length) return ask("Your cart is empty. Which dish should I add?");
     if (!target) return which();

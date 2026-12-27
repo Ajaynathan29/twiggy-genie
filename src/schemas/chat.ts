@@ -3,10 +3,25 @@ import { quantity } from "./commerce";
 import { search, outputs } from "../server/mcp/schemas";
 
 export const category = z.enum(["limits", "purchase", "high", "cancel"]);
+const control = z.discriminatedUnion("action", [
+  z.strictObject({
+    action: z.literal("add"),
+    dishId: z.string().regex(/^D\d{4}$/),
+    version: z.int32().nonnegative(),
+  }),
+  z.strictObject({
+    action: z.literal("edit"),
+    itemId: z.uuid(),
+    quantity: z.int().min(0).max(99),
+    version: z.int32().nonnegative(),
+  }),
+  z.strictObject({ action: z.literal("cancel"), orderId: z.uuid() }),
+]);
 export const chat = z
   .strictObject({
     conversationId: z.uuid().optional(),
     clientMessageId: z.uuid(),
+    control: control.optional(),
     message: z
       .string()
       .trim()
@@ -16,7 +31,11 @@ export const chat = z
       .optional(),
     button: z.strictObject({ kind: category, requestId: z.uuid(), approve: z.boolean() }).optional(),
   })
-  .refine((v) => Boolean(v.message) !== Boolean(v.button) && (!v.button || !!v.conversationId));
+  .refine(
+    (v) =>
+      [v.message, v.button, v.control].filter(Boolean).length === 1 &&
+      (!(v.button || v.control?.action === "add") || !!v.conversationId),
+  );
 export type Chat = z.infer<typeof chat>;
 export const criteria = search
   .omit({ recommend: true, vegetarian: true, sort: true, availability: true, page: true, pageSize: true })

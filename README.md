@@ -1,8 +1,23 @@
 # Twiggy Genie
 
-A Next.js and Neon PostgreSQL backend for simulated food ordering. The
-competition MCP server is at http://localhost:3000/mcp using Streamable
+Twiggy Genie is a conversational food ordering app built with Next.js,
+Gemini, MCP and Neon PostgreSQL. All orders and payments are simulated.
+The competition MCP server is at http://localhost:3000/mcp using Streamable
 HTTP. [MCP tools, client examples and Inspector setup](docs/mcp.md)
+
+## Try the web app
+
+Open http://localhost:3000 and choose **Create account**. Register with a
+unique email and a private password of at least 12 characters. Set a city,
+fictional delivery address, diet, allergens and budget. Try “Find spicy
+vegetarian food under ₹300 without peanuts.” Expand Genie activity to see
+the tools, add a dish and review checkout before confirming. Use Order
+history for live status and cancellation. On mobile, open the navigation
+menu or tap View cart.
+
+See the [frontend guide](docs/frontend.md) for isolated evaluator setup,
+recovery, responsive controls and browser tests. The [agent guide](docs/agent.md)
+describes streaming, model configuration and human approval.
 
 ## Local setup
 
@@ -12,7 +27,8 @@ HTTP. [MCP tools, client examples and Inspector setup](docs/mcp.md)
 2. Place the official v1 JSON files directly under data/raw/. Follow
    [database setup](docs/database.md) and run npm run db:migrate,
    npm run db:seed and npm run db:verify against the intended database.
-3. Start npm run dev on port 3000. POST /api/eval/token with
+3. Configure GOOGLE_GENERATIVE_AI_API_KEY for natural-language chat and
+   start npm run dev on port 3000. For external MCP evaluation only, POST /api/eval/token with
    {"diet":"veg","allergens":["peanut"],"city":"Chennai","budget":500}.
    Supply the returned credential as Authorization: Bearer <token> on every
    MCP request. Do not paste credentials into chat, URLs or logs.
@@ -38,7 +54,9 @@ the Node.js runtime, server-only secrets and the exact /mcp path.
 ## Checks
 
 Run npm run test:db, npm run test:auth, npm run test:commerce,
-npm run test:orders and npm run test:mcp. Run the corresponding :live
+npm run test:orders, npm run test:mcp, npm run test:agent and npm run test:frontend.
+Run npm run test:frontend:live with Chrome and the local server running.
+Append -- --gemini for a real provider search. Run the corresponding :live
 scripts for auth, commerce, orders and mcp with the app running on the same
 test database. Finish with npm run lint, npx tsc --noEmit, npm run build
 and git diff --check.

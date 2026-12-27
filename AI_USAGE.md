@@ -50,3 +50,13 @@ provider timeout was observed before the successful high-value run.
 An additional live swap test used deterministic shortcuts without Gemini.
 Isolated users, chats and simulated purchases remain in Neon. No payment,
 billing change, deployment, commit or push was performed.
+
+For Phase 11 Codex built the responsive React interface, original SVG
+illustrations, authentication and profile forms, streamed conversation,
+cart, approval and tracking controls. Lucide React supplies the interface
+icons. Codex added versioned controls to the authenticated chat path,
+safe history fields, protocol tests and a Playwright Chrome journey.
+An isolated browser account used Gemini for a real restaurant search
+and the local MCP transport for a simulated order and cancellation.
+Screenshots use a fictional name and omit credentials. Test accounts and
+simulated data remain in Neon. No payment or deployment was performed.
