@@ -12,12 +12,13 @@ const restrict = {
 };
 const f = filters.shape;
 export const search = z.strictObject({
+  recommend: z.boolean().optional().describe("Request ranked dish recommendations with quantified alternatives"),
   ...restrict, city: f.city, name: f.name, cuisine: f.cuisine, search: f.search,
   vegetarian: f.vegetarian, minRating: f.minRating,
   spice: f.spice, minSpice: f.minSpice, maxSpice: f.maxSpice, availability: f.availability,
   sort: f.sort, page: f.page, pageSize: z.int().min(1).max(15).optional(),
 });
-export const menu = search.extend({ restaurantId });
+export const menu = search.omit({ recommend: true }).extend({ restaurantId });
 export const edit = z.strictObject({
   ...restrict,
   action: z.enum(["add","set_quantity","replace","remove","clear"]).optional().describe("Defaults to add"),
@@ -76,7 +77,9 @@ const tracking = z.object({
   events: z.array(z.object({ status, previous: status.nullable(), at: z.iso.datetime(), source: z.string() })),
 });
 export const outputs = {
-  search_restaurants: z.object({ ...page, items: z.array(z.object({ restaurant: store, example: option, matchingDishes: number })) }),
+  search_restaurants: z.object({ ...page, items: z.array(z.object({ restaurant: store, example: option, matchingDishes: number })),
+    recommendations: z.array(option.extend({ restaurant: store, extraPaise: number, extraMinutes: number,
+      missed: z.array(z.string()) })).optional() }),
   get_menu: z.object({ ...page, restaurant: store, items: z.array(option) }),
   add_to_cart: z.union([cart, summary]), view_cart: cart, preview_order: summary,
   place_order: z.union([

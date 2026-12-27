@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { authenticateMcp } from "../auth/tokens";
 import { trustedOrigin } from "../auth/session";
 import { createServer } from "./server";
+import { browserIdentity, verifyBrowserCredential } from "../agent/credential";
 
 const noStore = { "Cache-Control": "private, no-store" };
 function reject(status: number, message: string, extra: Record<string, string> = {}) {
@@ -15,12 +16,14 @@ export async function handleMcp(req: Request) {
   try {
     const origin = req.headers.get("origin");
     if (origin !== null && origin !== trustedOrigin()) return reject(403, "Untrusted origin");
-    const identity = await authenticateMcp(req.headers);
+    const browser = verifyBrowserCredential(req.headers);
+    const identity = browser ? await browserIdentity(browser) : await authenticateMcp(req.headers);
     if (!identity) return reject(401, "Bearer credential required", { "WWW-Authenticate": 'Bearer realm="twiggy-genie"' });
     if (!identity.profile) return reject(403, "PROFILE_REQUIRED");
     if (req.method !== "POST") return reject(405, "Method not allowed", { Allow: "POST" });
 
-    const server = createServer({ userId: identity.userId, city: identity.profile.city });
+    const server = createServer({ userId: identity.userId, city: identity.profile.city,
+      channel: browser ? "browser" : "external" });
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: 65536,
     });

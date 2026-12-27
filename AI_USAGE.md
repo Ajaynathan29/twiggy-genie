@@ -38,3 +38,15 @@ malformed requests, concurrent checkout, approval challenges and simulated
 cancellation on localhost. It extended persistent cart restrictions with a
 per-dish maximum. Inspector and Vercel were not run. No runtime language
 model, new service or deployment was added.
+
+For Phase 10 Codex implemented the Gemini intent parser, signed browser
+MCP channel, conversation storage, approval controller, streaming API,
+tests and documentation. It reviewed and applied additive migration 0004
+to the configured Neon database. Google listed gemini-3.1-flash-lite.
+A live streaming function probe succeeded. Local English and Hinglish
+conversations used Gemini for search interpretation and deterministic
+follow-ups over real MCP. An inferred cuisine was corrected and a
+provider timeout was observed before the successful high-value run.
+An additional live swap test used deterministic shortcuts without Gemini.
+Isolated users, chats and simulated purchases remain in Neon. No payment,
+billing change, deployment, commit or push was performed.

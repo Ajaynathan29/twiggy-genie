@@ -78,6 +78,21 @@ export const cartItems = pgTable("cart_items", {
 const instant = (key: string) => timestamp(key, { withTimezone: true });
 const key = () => uuid().defaultRandom().primaryKey();
 const owner = () => text("user_id").notNull().references(() => user.id);
+
+export const conversations = pgTable("conversations", {
+  id: key(), userId: owner(), context: jsonb().notNull().default({}),
+  active: uuid(), updatedAt: instant("updated_at").notNull().defaultNow(),
+}, t => [index("conversation_owner").on(t.userId, t.updatedAt)]);
+
+export const turns = pgTable("chat_turns", {
+  id: key(), userId: owner(), clientId: uuid("client_id").notNull(),
+  conversationId: uuid("conversation_id").notNull().references(() => conversations.id),
+  message: text().notNull(), reply: text(), createdAt: instant("created_at").notNull().defaultNow(),
+}, t => [
+  uniqueIndex("chat_once").on(t.userId, t.clientId),
+  index("chat_recent").on(t.conversationId, t.createdAt),
+  index("chat_rate").on(t.userId, t.createdAt),
+]);
 const store = () => text("restaurant_id").notNull().references(() => restaurants.id);
 const approvalStates = ["LIMIT_PENDING", "PREVIEWED", "AWAITING_ADDITIONAL_APPROVAL",
   "READY_TO_PLACE", "INVALIDATED", "CONSUMED"] as const;

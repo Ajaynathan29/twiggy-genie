@@ -72,7 +72,8 @@ export async function execute<K extends ToolName>(ctx: Context, name: K, raw: un
       nextAction: advice[error.code] } });
   }
   const trace = { traceId, tool: name, durationMs: Math.round(performance.now() - started),
-    success: !errorCode, errorCode, resultCount: Array.isArray(data.items) ? data.items.length : undefined };
+    success: !errorCode, errorCode, resultCount: Array.isArray(data.recommendations) ? data.recommendations.length :
+      Array.isArray(data.items) ? data.items.length : undefined };
   console.info(JSON.stringify(trace));
   return { isError: !!errorCode, structuredContent: data, _meta: { trace },
     content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }] };

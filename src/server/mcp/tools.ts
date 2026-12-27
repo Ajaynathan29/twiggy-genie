@@ -8,8 +8,8 @@ import { CommerceError } from "../commerce/errors";
 import { rupeesToPaise } from "../money";
 import { inputs, type ToolName } from "./schemas";
 
-export type Context = { userId: string; city: string };
-const actor = ({ userId }: Context) => ({ userId, channel: "external" as const });
+export type Context = { userId: string; city: string; channel?: "external" | "browser" };
+const actor = ({ userId, channel = "external" }: Context) => ({ userId, channel });
 const money = (v?: number) => v === undefined ? undefined : rupeesToPaise(v);
 type Search = z.infer<typeof inputs.search_restaurants>;
 type Edit = z.infer<typeof inputs.add_to_cart>;
@@ -24,9 +24,9 @@ export function constraints(input: Search) {
 }
 
 async function browse(ctx: Context, input: Search, restaurantId?: string) {
-  const { budget, maxPrice, ...rest } = input;
+  const { budget, maxPrice, recommend, ...rest } = input;
   const limits = constraints(input);
-  const result = await catalog(ctx.userId, restaurantId ? "menu" : "restaurants", {
+  const result = await catalog(ctx.userId, restaurantId ? "menu" : recommend ? "recommendations" : "restaurants", {
     ...rest, ...limits, allergens: limits.allergens, pageSize: rest.pageSize ?? 8,
   }, restaurantId);
   const option = (c: Candidate) => ({ ...c, eligible: c.restaurant.available && c.restaurant.city === ctx.city });
@@ -35,7 +35,12 @@ async function browse(ctx: Context, input: Search, restaurantId?: string) {
   if ("restaurant" in result) return { ...result, ...common, items: result.items.map(option) };
   if ("hasMore" in result) return { ...result, ...common,
     items: result.items.map(entry => ({ ...entry, example: option(entry.example) })) };
-  throw new CommerceError("INTERNAL_ERROR", 500);
+  const ranked = [...result.items, ...result.alternatives];
+  return { ...common, page: 1, pageSize: rest.pageSize ?? 8, hasMore: false,
+    total: ranked.length, items: [], recommendations: ranked.map(r => ({
+      ...option(r.item), restaurant: r.item.restaurant, extraPaise: r.extraPaise,
+      extraMinutes: r.extraMinutes, missed: r.missedPreferences,
+    })) };
 }
 
 function basket(cart: Awaited<ReturnType<typeof getCart>>, ctx: Context) {
