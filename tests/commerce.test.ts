@@ -42,6 +42,13 @@ test.each([null, undefined, ["other"], "peanut", [42]])("rejects uncertain metad
     .toBe("ALLERGEN_UNKNOWN");
 });
 
+test("singular category can match a plural catalogue label", () => {
+  const row = { ...first, restaurant: { ...first.restaurant, cuisine: "Desserts" } };
+  expect(discover([row], profile, { cuisine: "dessert" }, "recommendations")).toMatchObject({
+    status: "EXACT", total: 1,
+  });
+});
+
 test("effective limits only tighten", () => {
   const limits = effective({ ...profile, allergens: ["peanut"] }, { diet: "nonveg", allergens: ["soy"], budgetPaise: 60000 });
   expect(limits).toEqual({ diet: "veg", allergens: ["peanut", "soy"], budgetPaise: 50000 });

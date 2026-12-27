@@ -3,7 +3,9 @@ import type { Candidate } from "./catalog";
 
 export function preferencesMissed(c: Candidate, f: Filters) {
   const misses: string[] = [];
-  if (f.cuisine && c.restaurant.cuisine.toLowerCase() !== f.cuisine.toLowerCase()) misses.push("CUISINE");
+  const cuisine = c.restaurant.cuisine.toLowerCase();
+  const requested = f.cuisine?.toLowerCase();
+  if (requested && cuisine !== requested && cuisine !== requested + "s") misses.push("CUISINE");
   if (c.restaurant.rating < (f.minRating ?? 0)) misses.push("RATING");
   if ((f.spice !== undefined && c.spice !== f.spice) || c.spice < (f.minSpice ?? 0) ||
       c.spice > (f.maxSpice ?? 5)) misses.push("SPICE");

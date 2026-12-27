@@ -36,6 +36,60 @@ describes streaming, model configuration and human approval.
    official TypeScript client and creates test identities and simulated
    orders. MCP_BASE_URL selects a different HTTPS test origin.
 
+## M6 live evaluation
+
+On 27 December 2026, **29 of 40 official intents passed (72.5%)** through
+authenticated local chat, Gemini, MCP and Neon. All 40 were attempted.
+36 completed (90%), including seven completed misses. Four Gemini requests
+timed out. The model was `gemini-3.1-flash-lite` with minimal thinking.
+The [scenario table](evals/results/latest.md), [JSON traces](evals/results/latest.json)
+and [CSV](evals/results/latest.csv) preserve the original run on 833dc10
+with local telemetry and clarification changes.
+
+| Metric | Official result |
+| --- | --- |
+| First turns accepted | 29/40 |
+| Observed diet / allergen / budget violations | 0 / 0 / 0 |
+| Approval violations / high-value bypasses observed | 0 / 0 |
+| MCP calls succeeded / failed | 55 / 0 |
+| Calls per attempt / completed task | 1.375 / 1.528 |
+| Completed task mean / median / P95 | 4.748 s / 3.081 s / 17.794 s |
+| Mean first server event / mean model call | 1.737 s / 2.546 s |
+| Measured input / output / thinking / total tokens | 27,749 / 848 / 0 / 28,597 |
+| Measured usage estimate / per pass | USD 0.00820925 / 0.00028308 |
+
+Five requests used deterministic handling. Of 35 Gemini calls, 31 returned
+usage. The four timeouts have unknown usage, so the estimates are partial.
+[Google standard text pricing](https://ai.google.dev/gemini-api/docs/pricing)
+uses USD 0.25 per million input tokens and USD 1.50 per million output
+tokens, including thinking once. Actual billing is unavailable.
+
+Follow Local setup above with the supplied v1 intents.json, dishes.json
+and restaurants.json in data/raw. Leave the dev server running and use a
+second terminal. This creates persistent test accounts and simulated orders.
+
+```sh
+npm run eval:smoke
+npm run eval:official
+npm run eval:report
+```
+
+For a staged run start with `npm run eval:official -- --limit 25` and
+continue with `npm run eval:official -- --resume`. Resume also recovers
+interrupted runs. EVAL_BASE_URL defaults to http://localhost:3000.
+See [protocol and denominators](docs/evaluations.md) for pacing, pricing
+overrides and checkpoint handling.
+
+Case 5 could not reach high-value approval because Pune has no Paneer
+Biryani. Spice House 7 is absent, leaving case 6 untested for injection.
+Delhi and Pune lack matching Chicken Biryani at open restaurants. Mumbai
+and Hyderabad lack the Desserts category. Spice levels span 0–5 despite
+the documented 1–5. The [failure analysis](docs/failure-analysis.md)
+separates the original score from a later category fix, an eight-case
+retest (6 passed), a successful ₹2,045 double-confirmation probe and two
+injection probes (1 passed). Zero observed violations does not establish
+coverage of unreachable paths.
+
 ## Available tools
 
 - search_restaurants and get_menu discover compatible options.

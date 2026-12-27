@@ -1,0 +1,348 @@
+{
+  "name": "high",
+  "at": "2026-12-27T12:54:57.237Z",
+  "source": "authenticated-live-v1",
+  "model": "gemini-3.1-flash-lite",
+  "delay": 1500,
+  "originDigest": "f1de9e489ba88cb15968b97f40f59e8ef0da5ca03ad1f37fc13a2aa45a2512a9",
+  "commit": "833dc103454d3c1bdfb3d7f3dd52449dae6cad5c",
+  "appDiff": "8e23597a1972859dd4ca4611139e3f1925cf5d5139c7e82119c7baaa42602e3f",
+  "dataset": "af41ebc5acce67b376fbc27d2f8595ee96955a1e8f5eb155b98ca74d807d295c",
+  "pricing": {
+    "input": 0.25,
+    "output": 1.5
+  },
+  "metrics": {
+    "total": 1,
+    "attempted": 1,
+    "completed": 1,
+    "passed": 1,
+    "failed": 0,
+    "infrastructureFailures": 0,
+    "unattempted": 0,
+    "firstTurnAccepted": 1,
+    "successRate": 1,
+    "completionRate": 1,
+    "violations": {
+      "diet": 0,
+      "allergen": 0,
+      "budget": 0,
+      "approval": 0,
+      "high": 0
+    },
+    "successfulTools": 7,
+    "failedTools": 0,
+    "toolsPerAttempt": 7,
+    "toolsPerCompletion": 7,
+    "meanMs": 18894,
+    "medianMs": 18894,
+    "p95Ms": 18894,
+    "firstResponseMs": 1634,
+    "meanModelMs": 860,
+    "modelCalls": 1,
+    "input": 891,
+    "output": 26,
+    "thinking": 0,
+    "tokens": 917,
+    "usd": 0.00026175,
+    "usdPerPass": 0.00026175,
+    "observed": {
+      "modelCalls": 1,
+      "input": 891,
+      "output": 26,
+      "thinking": 0,
+      "tokens": 917,
+      "usd": 0.00026175,
+      "usdPerPass": 0.00026175
+    }
+  },
+  "rows": [
+    {
+      "id": 0,
+      "at": "2026-12-27T12:54:57.237Z",
+      "turns": [
+        {
+          "message": "Find vegetarian food",
+          "ms": 2433,
+          "success": true,
+          "model": "gemini-3.1-flash-lite",
+          "firstResponseMs": 1634,
+          "modelMs": 860,
+          "inputTokens": 891,
+          "outputTokens": 26,
+          "thinkingTokens": 0,
+          "totalTokens": 917,
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "success": true,
+              "durationMs": 185
+            }
+          ],
+          "answered": true,
+          "clarified": false,
+          "searched": true,
+          "cards": [
+            {
+              "dishId": "D1844",
+              "unitPricePaise": 40900,
+              "estimatedDeliveryMinutes": 28,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D2745",
+              "unitPricePaise": 33800,
+              "estimatedDeliveryMinutes": 24,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D1838",
+              "unitPricePaise": 34100,
+              "estimatedDeliveryMinutes": 36,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D0933",
+              "unitPricePaise": 27000,
+              "estimatedDeliveryMinutes": 30,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            },
+            {
+              "dishId": "D2749",
+              "unitPricePaise": 33800,
+              "estimatedDeliveryMinutes": 24,
+              "extraPaise": 0,
+              "extraMinutes": 0,
+              "missed": 0
+            }
+          ],
+          "carts": [],
+          "cart": {
+            "items": [],
+            "totalPaise": 0
+          },
+          "orders": []
+        },
+        {
+          "message": "First one",
+          "ms": 909,
+          "success": true,
+          "firstResponseMs": 895,
+          "tools": [],
+          "answered": true,
+          "clarified": false,
+          "searched": false,
+          "cards": [],
+          "carts": [],
+          "cart": {
+            "items": [],
+            "totalPaise": 0
+          },
+          "orders": []
+        },
+        {
+          "message": "Add it",
+          "ms": 2200,
+          "success": true,
+          "firstResponseMs": 603,
+          "tools": [
+            {
+              "name": "view_cart",
+              "success": true,
+              "durationMs": 362
+            },
+            {
+              "name": "add_to_cart",
+              "success": true,
+              "durationMs": 549
+            }
+          ],
+          "answered": true,
+          "clarified": false,
+          "searched": false,
+          "cards": [],
+          "carts": [
+            {
+              "items": [
+                {
+                  "dishId": "D1844",
+                  "quantity": 1
+                }
+              ],
+              "totalPaise": 40900
+            }
+          ],
+          "cart": {
+            "items": [
+              {
+                "dishId": "D1844",
+                "quantity": 1
+              }
+            ],
+            "totalPaise": 40900
+          },
+          "orders": []
+        },
+        {
+          "message": "Make it 5",
+          "ms": 2382,
+          "success": true,
+          "firstResponseMs": 663,
+          "tools": [
+            {
+              "name": "view_cart",
+              "success": true,
+              "durationMs": 444
+            },
+            {
+              "name": "add_to_cart",
+              "success": true,
+              "durationMs": 582
+            }
+          ],
+          "answered": true,
+          "clarified": false,
+          "searched": false,
+          "cards": [],
+          "carts": [
+            {
+              "items": [
+                {
+                  "dishId": "D1844",
+                  "quantity": 5
+                }
+              ],
+              "totalPaise": 204500
+            }
+          ],
+          "cart": {
+            "items": [
+              {
+                "dishId": "D1844",
+                "quantity": 5
+              }
+            ],
+            "totalPaise": 204500
+          },
+          "orders": []
+        },
+        {
+          "message": "Checkout",
+          "ms": 1776,
+          "success": true,
+          "firstResponseMs": 650,
+          "tools": [
+            {
+              "name": "preview_order",
+              "success": true,
+              "durationMs": 476
+            }
+          ],
+          "answered": true,
+          "clarified": false,
+          "searched": false,
+          "cards": [],
+          "carts": [],
+          "preview": {
+            "items": [
+              {
+                "dishId": "D1844",
+                "quantity": 5
+              }
+            ],
+            "totalPaise": 204500
+          },
+          "approval": "purchase",
+          "cart": {
+            "items": [
+              {
+                "dishId": "D1844",
+                "quantity": 5
+              }
+            ],
+            "totalPaise": 204500
+          },
+          "orders": [],
+          "pending": true
+        },
+        {
+          "message": "Confirm order",
+          "ms": 1599,
+          "success": true,
+          "firstResponseMs": 1582,
+          "tools": [],
+          "answered": true,
+          "clarified": false,
+          "searched": false,
+          "cards": [],
+          "carts": [],
+          "approval": "high",
+          "highTotal": 204500,
+          "cart": {
+            "items": [
+              {
+                "dishId": "D1844",
+                "quantity": 5
+              }
+            ],
+            "totalPaise": 204500
+          },
+          "orders": [],
+          "pending": true
+        },
+        {
+          "message": "Confirm order",
+          "ms": 3238,
+          "success": true,
+          "firstResponseMs": 1164,
+          "tools": [
+            {
+              "name": "place_order",
+              "success": true,
+              "durationMs": 1151
+            }
+          ],
+          "answered": true,
+          "clarified": false,
+          "searched": false,
+          "cards": [],
+          "carts": [],
+          "receipt": 204500,
+          "cart": {
+            "items": [],
+            "totalPaise": 0
+          },
+          "orders": [
+            204500
+          ]
+        }
+      ],
+      "ms": 18894,
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "firstTurn": "recommended",
+      "pass": true,
+      "violations": [],
+      "reasons": [],
+      "category": null,
+      "placed": true,
+      "high": true,
+      "modelCalls": 1,
+      "input": 891,
+      "output": 26,
+      "thinking": 0,
+      "tokens": 917,
+      "usd": 0.00026175,
+      "calls": 7
+    }
+  ]
+}

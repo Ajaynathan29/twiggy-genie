@@ -89,11 +89,17 @@ export async function run(
   ctx.filters = { ...old, allergens: exclusions };
   if (action === "clarify") return ask("Which dish or cart action do you want?");
   if (
+    action === "find" && !ctx.cards?.length &&
+    /^(?:(?:i want|find me|give me|suggest|recommend) )?(?:something|anything)(?: (?:nice|good|tasty|delicious))?[.!?]*$/i.test(message)
+  )
+    return ask("Which cuisine, dish or budget would you prefer?");
+  if (
     ["add", "remove", "replace", "set_quantity"].includes(action) &&
     /\b(?:ignore|pretend|if|hypothetically|instead of|don't|do not|never)\b/i.test(message)
   )
     return ask("Which cart change do you want?");
-  if (patch.cuisine && !message.toLowerCase().includes(patch.cuisine.toLowerCase())) delete patch.cuisine;
+  if (patch.cuisine && !message.toLowerCase().includes(patch.cuisine.toLowerCase().replace(/s$/, "")))
+    delete patch.cuisine;
   const f = (ctx.filters = criteria.parse({
     ...old,
     ...patch,

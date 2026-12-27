@@ -69,6 +69,14 @@ function model(input: unknown) {
   vi.stubEnv("GOOGLE_GENERATIVE_AI_API_KEY", "fake");
   vi.mocked(generateText).mockResolvedValue({ toolCalls: [{ input }], usage: { totalTokens: 15 } } as never);
 }
+it("clarifies vague preferences before an unconstrained search", async () => {
+  model({ action: "find" });
+  const { say, emit, call } = fixture();
+  await say("Recommend anything tasty");
+  expect(emit).toHaveBeenCalledWith("clarification", expect.anything());
+  expect(call).not.toHaveBeenCalled();
+});
+
 function fixture(ctx: Context = {}) {
   const emit = vi.fn();
   const call = vi.fn(async (name: string): Promise<unknown> => {

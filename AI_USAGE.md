@@ -60,3 +60,17 @@ An isolated browser account used Gemini for a real restaurant search
 and the local MCP transport for a simulated order and cancellation.
 Screenshots use a fictional name and omit credentials. Test accounts and
 simulated data remain in Neon. No payment or deployment was performed.
+
+## Phase 12 evaluation
+
+Codex implemented the TypeScript live harness, structured validators, usage
+and timing instrumentation, report generation, tests and documentation.
+It inspected the official catalogue, checked Google's standard pricing
+and ran authenticated local smoke, official, checkout, injection and
+targeted retest workflows. Gemini interpreted the requests that needed
+inference. Deterministic code graded structured evidence. Test doubles
+were confined to automated tests. Codex adjusted vague request handling
+and singular category matching after observing failures. The original
+40-case score includes four timeouts. Later diagnostics are separate.
+Test identities and simulated orders persist in Neon. No billing settings,
+official inputs or deployment were changed.

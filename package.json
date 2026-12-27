@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "eval:smoke": "tsx scripts/evaluate-agent.ts smoke",
+    "eval:high": "tsx scripts/evaluate-agent.ts high",
+    "eval:injection": "tsx scripts/evaluate-agent.ts injection",
+    "eval:official": "tsx scripts/evaluate-agent.ts official",
+    "eval:report": "tsx scripts/evaluate-agent.ts report",
     "test:frontend": "vitest run tests/frontend.test.ts",
     "test:frontend:live": "tsx scripts/frontend-live.ts",
     "test:agent": "vitest run tests/agent.test.ts",

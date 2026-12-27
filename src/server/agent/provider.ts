@@ -8,6 +8,8 @@ export type Metrics = {
   inputTokens?: number;
   outputTokens?: number;
   totalTokens?: number;
+  thinkingTokens?: number;
+  modelMs?: number;
   toolCalls: number;
 };
 const system = `Extract one action for Indian food ordering in English or Hinglish. Call interpret once.
@@ -27,6 +29,7 @@ export async function interpret(message: string, ctx: Context, signal: AbortSign
   if (!/^gemini-[a-z0-9.-]+$/.test(model)) throw new AgentError("MODEL_UNAVAILABLE");
   metrics.model = model;
   const deadline = AbortSignal.timeout(15000);
+  const start = performance.now();
   try {
     const result = await generateText({
       model: google(model),
@@ -43,7 +46,8 @@ export async function interpret(message: string, ctx: Context, signal: AbortSign
       abortSignal: AbortSignal.any([signal, deadline]),
     });
     const { inputTokens, outputTokens, totalTokens } = result.usage;
-    Object.assign(metrics, { inputTokens, outputTokens, totalTokens });
+    Object.assign(metrics, { inputTokens, outputTokens, totalTokens,
+      thinkingTokens: result.usage.outputTokenDetails?.reasoningTokens });
     const parsed = intent.safeParse(result.toolCalls[0]?.input);
     if (!parsed.success || result.toolCalls.length !== 1) throw new AgentError("INVALID_MODEL_OUTPUT");
     return parsed.data;
@@ -65,5 +69,7 @@ export async function interpret(message: string, ctx: Context, signal: AbortSign
               ? "PROVIDER_HTTP_" + status
               : "PROVIDER_FAILURE",
     );
+  } finally {
+    metrics.modelMs = Math.round(performance.now() - start);
   }
 }
