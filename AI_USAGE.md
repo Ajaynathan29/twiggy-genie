@@ -83,3 +83,15 @@ category handling and extraction retry limits. It added deterministic
 regression tests and ran both injection prompts and one fresh official
 suite against local authenticated chat. No diagnostic pass replaced
 an official result. Token estimates use only reported provider usage.
+
+## Phase 13 release review
+
+Codex reviewed the implementation and design decisions, drafted the root
+architecture diagrams, README and evaluator guidance, and investigated
+case 31 using preserved traces and a bounded production request. It ran
+isolated production HTTP and SDK checks, catalogue comparisons, automated
+tests, build checks and a local credential-pattern scan. The production
+probe did not reproduce the original failure. No official scores changed.
+AI assistance included implementation, debugging, test generation and UI
+refinement as described above. These checks do not certify the candidate's
+understanding or constitute an independent security audit.
